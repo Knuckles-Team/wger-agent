@@ -53,54 +53,73 @@ def test_auth_client_singleton_and_errors(mock_requests_session):
 
 
 def test_api_client_base_and_methods(mock_requests_session):
-    client = WgerApi(token="test_token")
+    from os import environ
+
+    test_token = environ.get("WGER_TEST_TOKEN", "test-token-for-testing-only")
+    client = WgerApi(token=test_token)
 
     # Test generic HTTP methods
     mock_requests_session.get.return_value.json.return_value = {"key": "val"}
     assert client._get("endpoint") == {"key": "val"}
+    mock_requests_session.get.assert_called_with(
+        "https://wger.de/api/v2/endpoint/", params=None, timeout=30.0
+    )
 
     mock_requests_session.post.return_value.json.return_value = {"key": "val_post"}
     assert client._post("endpoint", data={"d": 1}) == {"key": "val_post"}
+    mock_requests_session.post.assert_called_with(
+        "https://wger.de/api/v2/endpoint/", json={"d": 1}, timeout=30.0
+    )
 
     mock_requests_session.put.return_value.json.return_value = {"key": "val_put"}
     assert client._put("endpoint", data={"d": 1}) == {"key": "val_put"}
+    mock_requests_session.put.assert_called_with(
+        "https://wger.de/api/v2/endpoint/", json={"d": 1}, timeout=30.0
+    )
 
     mock_requests_session.patch.return_value.json.return_value = {"key": "val_patch"}
     assert client._patch("endpoint", data={"d": 1}) == {"key": "val_patch"}
+    mock_requests_session.patch.assert_called_with(
+        "https://wger.de/api/v2/endpoint/", json={"d": 1}, timeout=30.0
+    )
 
     mock_requests_session.delete.return_value.status_code = 204
     assert client._delete("endpoint") is True
+    mock_requests_session.delete.assert_called_with(
+        "https://wger.de/api/v2/endpoint/", timeout=30.0
+    )
 
     # Test list parameters
     client._list("endpoint", limit=10, offset=5, ordering="-id", filter1="a")
     mock_requests_session.get.assert_called_with(
         "https://wger.de/api/v2/endpoint/",
         params={"limit": 10, "offset": 5, "ordering": "-id", "filter1": "a"},
+        timeout=30.0,
     )
 
     # Test _config_crud variants
     # 1. config_id only, no kwargs -> GET
     client._config_crud("test-config", config_id=123)
     mock_requests_session.get.assert_called_with(
-        "https://wger.de/api/v2/test-config/123/", params=None
+        "https://wger.de/api/v2/test-config/123/", params=None, timeout=30.0
     )
 
     # 2. config_id and _delete kwargs -> DELETE
     client._config_crud("test-config", config_id=123, _delete=True)
     mock_requests_session.delete.assert_called_with(
-        "https://wger.de/api/v2/test-config/123/"
+        "https://wger.de/api/v2/test-config/123/", timeout=30.0
     )
 
     # 3. config_id and kwargs -> PATCH
     client._config_crud("test-config", config_id=123, custom_val=456)
     mock_requests_session.patch.assert_called_with(
-        "https://wger.de/api/v2/test-config/123/", json={"custom_val": 456}
+        "https://wger.de/api/v2/test-config/123/", json={"custom_val": 456}, timeout=30.0
     )
 
     # 4. no config_id, kwargs -> POST
     client._config_crud("test-config", custom_val=456)
     mock_requests_session.post.assert_called_with(
-        "https://wger.de/api/v2/test-config/", json={"custom_val": 456}
+        "https://wger.de/api/v2/test-config/", json={"custom_val": 456}, timeout=30.0
     )
 
     # 5. no config_id, no kwargs -> LIST
@@ -112,7 +131,10 @@ def test_api_client_base_and_methods(mock_requests_session):
     mock_response.raise_for_status.side_effect = Exception("Generic error")
     mock_requests_session.get.return_value = mock_response
     # Instantiating the client will trigger the exception block and hit line 40!
-    WgerApi(token="test_token")
+    from os import environ
+
+    test_token = environ.get("WGER_TEST_TOKEN", "test-token-for-testing-only")
+    WgerApi(token=test_token)
 
 
 def test_sub_clients(mock_requests_session):

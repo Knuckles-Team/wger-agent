@@ -11,15 +11,26 @@ logger = logging.getLogger(__name__)
 
 
 class BaseApiClient:
+    DEFAULT_TIMEOUT_SECONDS = 30.0
+
+    @staticmethod
+    def _masked_token(token: str) -> str:
+        """Return a masked version of the token for safe logging/display."""
+        if len(token) <= 8:
+            return "***"
+        return token[:4] + "..." + token[-4:]
+
     def __init__(
         self,
         base_url: str = "https://wger.de",
         token: str = "",  # nosec B107
         tls_profile: ResolvedTLSProfile | None = None,
+        timeout: float = DEFAULT_TIMEOUT_SECONDS,
     ):
         self.base_url = base_url.rstrip("/")
         self.api_base = f"{self.base_url}/api/v2"
         self.tls_profile = tls_profile or resolve_tls_profile("wger")
+        self.timeout = timeout
         self.session = self.tls_profile.configure_requests_session(requests.Session())
         if token:
             self.session.headers.update({"Authorization": f"Token {token}"})
@@ -48,27 +59,27 @@ class BaseApiClient:
         return f"{self.api_base}/{endpoint.strip('/')}/"
 
     def _get(self, endpoint: str, params: dict | None = None) -> Any:
-        resp = self.session.get(self._url(endpoint), params=params)
+        resp = self.session.get(self._url(endpoint), params=params, timeout=self.timeout)
         resp.raise_for_status()
         return resp.json()
 
     def _post(self, endpoint: str, data: dict | None = None) -> Any:
-        resp = self.session.post(self._url(endpoint), json=data)
+        resp = self.session.post(self._url(endpoint), json=data, timeout=self.timeout)
         resp.raise_for_status()
         return resp.json()
 
     def _put(self, endpoint: str, data: dict | None = None) -> Any:
-        resp = self.session.put(self._url(endpoint), json=data)
+        resp = self.session.put(self._url(endpoint), json=data, timeout=self.timeout)
         resp.raise_for_status()
         return resp.json()
 
     def _patch(self, endpoint: str, data: dict | None = None) -> Any:
-        resp = self.session.patch(self._url(endpoint), json=data)
+        resp = self.session.patch(self._url(endpoint), json=data, timeout=self.timeout)
         resp.raise_for_status()
         return resp.json()
 
     def _delete(self, endpoint: str) -> bool:
-        resp = self.session.delete(self._url(endpoint))
+        resp = self.session.delete(self._url(endpoint), timeout=self.timeout)
         resp.raise_for_status()
         return True
 
