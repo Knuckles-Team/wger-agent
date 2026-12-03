@@ -59,7 +59,9 @@ class BaseApiClient:
         return f"{self.api_base}/{endpoint.strip('/')}/"
 
     def _get(self, endpoint: str, params: dict | None = None) -> Any:
-        resp = self.session.get(self._url(endpoint), params=params, timeout=self.timeout)
+        resp = self.session.get(
+            self._url(endpoint), params=params, timeout=self.timeout
+        )
         resp.raise_for_status()
         return resp.json()
 

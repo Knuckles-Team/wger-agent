@@ -113,7 +113,9 @@ def test_api_client_base_and_methods(mock_requests_session):
     # 3. config_id and kwargs -> PATCH
     client._config_crud("test-config", config_id=123, custom_val=456)
     mock_requests_session.patch.assert_called_with(
-        "https://wger.de/api/v2/test-config/123/", json={"custom_val": 456}, timeout=30.0
+        "https://wger.de/api/v2/test-config/123/",
+        json={"custom_val": 456},
+        timeout=30.0,
     )
 
     # 4. no config_id, kwargs -> POST
