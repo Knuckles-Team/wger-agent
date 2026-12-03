@@ -24,8 +24,9 @@ def get_client() -> WgerApi:
         except (AuthError, UnauthorizedError) as e:
             raise RuntimeError(
                 "AUTHENTICATION ERROR: The configured API token was rejected. "
-                f"Please check your WGER_ACCESS_TOKEN and WGER_INSTANCE environment variables. "
-                f"Error details: {type(e).__name__}"
+                "Please verify the WGER_TOKEN / WGER_ACCESS_TOKEN environment variable "
+                "and retry. Error details: "
+                f"{type(e).__name__}"
             ) from e
 
     return _client
