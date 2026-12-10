@@ -9,16 +9,16 @@ client, not a local ingestion helper. Node ids follow ``wellness:<class>:<extern
 
 from __future__ import annotations
 
-import logging
 import hashlib
+import logging
 from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
