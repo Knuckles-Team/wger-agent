@@ -9,6 +9,7 @@ The `wger-mcp` server serves its packaged skills, prompts and ontology to any cl
 ## Delivery mapping
 
 Component: wger-agent connector
+Part: conn.home.wger-agent — wger-agent
 
 Code: ../../wger_agent/__init__.py
 

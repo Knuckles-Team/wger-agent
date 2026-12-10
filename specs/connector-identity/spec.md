@@ -9,6 +9,7 @@ The engine and arbora list a connector's tools and ingest under its fleet name. 
 ## Delivery mapping
 
 Component: wger-agent connector
+Part: conn.home.wger-agent — wger-agent
 
 Code: ../../wger_agent/__init__.py
 
