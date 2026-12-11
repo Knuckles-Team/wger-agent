@@ -23,7 +23,7 @@ class BaseApiClient:
     def __init__(
         self,
         base_url: str = "https://wger.de",
-        token: str = "",  # nosec B107
+        token: str = "",
         tls_profile: ResolvedTLSProfile | None = None,
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
     ):
