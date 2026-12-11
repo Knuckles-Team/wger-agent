@@ -29,7 +29,7 @@ async def test_wger_ingest_tools_await_ctx_info(mock_requests_session):
             return decorator
 
     mock_mcp: Any = MockMCP()
-    register_ingest_tools(mock_mcp)  # type: ignore
+    register_ingest_tools(mock_mcp)
 
     assert set(tools_dict) == {
         "wger_ingest_exercises",

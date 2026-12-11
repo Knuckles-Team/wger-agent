@@ -99,8 +99,8 @@ def _register_health(context: RegistrationContext) -> None:
     register_server_surface(context.server)
 
 
-from wger_agent.api_client import WgerApi  # noqa: E402
-from wger_agent.auth import get_client  # noqa: E402
+from wger_agent.api_client import WgerApi
+from wger_agent.auth import get_client
 
 connector = Connector(
     api=WgerApi,
