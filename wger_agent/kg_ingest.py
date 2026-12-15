@@ -24,6 +24,14 @@ from scion_sdk.ingest import (
     Relationship,
     current_ingest,
 )
+from scion_sdk.links import (
+    HAS_LINK_KEY,
+    LINK_KEY_NODE_TYPE,
+    LinkContractError,
+    get_contract,
+    key_node_id,
+    normalize_key,
+)
 
 logger = logging.getLogger("wger_agent.kg")
 
@@ -36,6 +44,16 @@ _DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
 CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
 
 _BINDING = CONTRACT.bind("wger-mcp", "fitness")
+
+#: The meal-to-nutrient join: a nutrition target is a peer, keyed by each nutrient it sets a goal for.
+NUTRITION_CONTRACT = "meal-nutrition-link"
+#: The goal fields of a wger nutrition plan and the nutrient each one sets.
+GOAL_NUTRIENTS = {
+    "goal_energy": "energy",
+    "goal_protein": "protein",
+    "goal_carbohydrates": "carbohydrates",
+    "goal_fat": "fat",
+}
 
 _ENTITY_RESERVED_KEYS = frozenset({"id", "node_type"})
 _RELATIONSHIP_RESERVED_KEYS = frozenset({"source", "target", "relationship"})
@@ -229,13 +247,58 @@ async def ingest_workout_sessions(
     return await ingest_entities(entities, relationships, ingest=ingest)
 
 
+def _target_links(
+    plan: dict[str, Any], target_id: str, seen_keys: set[str], refused: list[str]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The shared nutrient key nodes and ``hasLinkKey`` links of one plan's goals.
+
+    One edge per goal the plan sets a value for. A goal whose nutrient is no
+    usable key refuses that one edge (recorded in ``refused``).
+    """
+    entities: list[dict[str, Any]] = []
+    relationships: list[dict[str, Any]] = []
+    contract = get_contract(NUTRITION_CONTRACT)
+    for field, nutrient in GOAL_NUTRIENTS.items():
+        if plan.get(field) is None:
+            continue
+        try:
+            key = normalize_key(contract, nutrient)
+        except LinkContractError as exc:
+            logger.warning("nutrient link key refused for %s: %s", target_id, exc.code)
+            refused.append(f"{target_id}:{field}")
+            continue
+        key_id = key_node_id(contract, key)
+        if key_id not in seen_keys:
+            seen_keys.add(key_id)
+            entities.append(
+                {
+                    "id": key_id,
+                    "node_type": LINK_KEY_NODE_TYPE,
+                    "contract": contract.name,
+                    "key": key,
+                }
+            )
+        relationships.append(
+            {"source": target_id, "target": key_id, "relationship": HAS_LINK_KEY}
+        )
+    return entities, relationships
+
+
 async def ingest_nutrition_plans(
     plans: Any,
     *,
     ingest: KnowledgeIngest | None = None,
 ) -> dict[str, int]:
-    """Map wger nutrition-plan records -> ``:NutritionPlan`` nodes and ingest."""
+    """Map wger nutrition-plan records -> ``:NutritionPlan`` nodes and ingest.
+
+    A plan that sets nutrient goals also yields a ``:NutritionTarget`` node that
+    links to the shared nutrient key node of each goal; ``link_refusals`` counts
+    the edges refused.
+    """
     entities: list[dict[str, Any]] = []
+    relationships: list[dict[str, Any]] = []
+    seen_keys: set[str] = set()
+    refused: list[str] = []
     for p in _records(plans):
         pid = p.get("id")
         if pid is None:
@@ -254,4 +317,17 @@ async def ingest_nutrition_plans(
                 "externalToolId": str(pid),
             }
         )
-    return await ingest_entities(entities, ingest=ingest)
+        target_id = f"wellness:nutritiontarget:{pid}"
+        key_nodes, key_edges = _target_links(p, target_id, seen_keys, refused)
+        if key_edges or key_nodes:
+            entities.append(
+                {
+                    "id": target_id,
+                    "node_type": "NutritionTarget",
+                    "externalToolId": str(pid),
+                }
+            )
+            entities.extend(key_nodes)
+            relationships.extend(key_edges)
+    written = await ingest_entities(entities, relationships, ingest=ingest)
+    return {**written, "link_refusals": len(refused)}

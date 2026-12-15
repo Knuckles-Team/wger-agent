@@ -151,7 +151,7 @@ async def test_ingest_nutrition_plans_maps_goals(ingest):
         [{"id": 12, "description": "Cut", "goal_energy": 2400, "goal_protein": 180}],
         ingest=service,
     )
-    assert res == {"nodes": 1, "edges": 0}
+    assert res == {"nodes": 4, "edges": 2, "link_refusals": 0}
     request = transport.requests[0]
     node = next(
         r for r in request.records if r.record_id == "wellness:nutritionplan:12"
