@@ -1654,3 +1654,12 @@ ROLES = (
         "data-steward", tasks=("read-reference-data", "sync-wellness-to-graph")
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "wger_ingest_exercises": "write",
+    "wger_ingest_nutrition_plans": "write",
+    "wger_ingest_routines": "write",
+    "wger_ingest_workout_sessions": "write",
+}
