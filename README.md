@@ -1,731 +1,82 @@
-# Wger Agent
-## CLI or API | MCP | Agent
+# Wger
 
-![PyPI - Version](https://img.shields.io/pypi/v/wger-agent)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/wger-agent)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/wger-agent)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/wger-agent)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/wger-agent)
-![PyPI - License](https://img.shields.io/pypi/l/wger-agent)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/wger-agent)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/wger-agent)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/wger-agent)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/wger-agent)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/wger-agent)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/wger-agent)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/wger-agent)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/wger-agent)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/wger-agent)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/wger-agent)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/wger-agent)
+[Pages](https://knuckles-team.github.io/wger-agent/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=wger-agent) | [Organization](https://knuckles-team.github.io/)
 
-*Version: 2.2.11*
+[![PyPI](https://img.shields.io/pypi/v/wger-agent)](https://pypi.org/project/wger-agent/) [![License](https://img.shields.io/pypi/l/wger-agent)](LICENSE) [![CI](https://github.com/Knuckles-Team/wger-agent/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/wger-agent/actions/workflows/connector.yml)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/wger-agent/).
+Plan workouts and meals and track your training, body weight and measurements in a wger workout manager, with the public exercise and ingredient catalogue to build from.
 
----
+## What you can ask
 
-## Overview
+- Find exercises that train the biceps with dumbbells.
+- Create a three-day routine called Push Pull Legs and log today's bench press as 3 sets of 8 at 60 kg.
+- What did I eat this week according to my nutrition diary, and how has my weight changed this month?
 
-**Wger Agent** is a production-grade Agent and Model Context Protocol (MCP) server designed to interface directly with Wger Workout Manager — exercise database, workout routines, nutrition plans, body measurements, and progress tracking..
-
----
-
-## Key Features
-
-- **Consolidated Action-Routed MCP Tools:** Minimizes token overhead and eliminates tool bloat in LLM contexts by grouping methods into optimized, togglable tool modules.
-- **Enterprise-Grade Security:** Complete support for Eunomia policies, OIDC token delegation, and granular execution context tracking.
-- **Integrated Graph Agent:** Built-in Pydantic AI agent supporting the Agent Control Protocol (ACP) and standard Web interfaces (AG-UI).
-- **Native Telemetry & Tracing:** Out-of-the-box OpenTelemetry exports and native Langfuse tracing.
-
----
-
-## CLI or API
-
-This agent wraps the Wger Workout Manager — exercise database, workout routines, nutrition plans, body measurements, and progress tracking. API. The operator can interact with it programmatically or via its integrated execution entrypoints.
-
-Detailed instructions on how to use the underlying API wrappers, extended schema bindings, and developer SDK references are maintained in [docs/index.md](docs/index.md).
-
----
-
-## MCP
-
-This server serves one typed tool per wger API operation, plus tools that ingest each modality into the knowledge graph.
-
-### Available MCP Tools
-
-_Auto-generated from the live MCP server — do not edit by hand._
-
-<!-- MCP-TOOLS-TABLE:START -->
-
-#### Ingestion tools
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `wger_ingest_exercises` | `INGESTTOOL` | List exercises and ingest them as `:Exercise` nodes. |
-| `wger_ingest_nutrition_plans` | `INGESTTOOL` | List nutrition plans and ingest them as `:NutritionPlan` nodes. |
-| `wger_ingest_routines` | `INGESTTOOL` | List routines and ingest them as `:WorkoutRoutine` nodes. |
-| `wger_ingest_workout_sessions` | `INGESTTOOL` | List workout sessions and ingest them as `:WorkoutSession` nodes. |
-
-#### Per-operation API tools
-
-<details>
-<summary>132 per-operation tools — one per public API method (click to expand)</summary>
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `wger_create_day` | `APITOOL` | Create a workout day in a routine. |
-| `wger_create_max_repetitions_config` | `APITOOL` | Create a max repetitions config. |
-| `wger_create_max_rest_config` | `APITOOL` | Create a max rest config. |
-| `wger_create_max_rir_config` | `APITOOL` | Create a max RiR config. |
-| `wger_create_max_sets_config` | `APITOOL` | Create a max sets config. |
-| `wger_create_max_weight_config` | `APITOOL` | Create a max weight config. |
-| `wger_create_meal` | `APITOOL` | Create a meal in a nutrition plan. |
-| `wger_create_meal_item` | `APITOOL` | Add an ingredient to a meal. |
-| `wger_create_measurement` | `APITOOL` | Log a body measurement. |
-| `wger_create_measurement_category` | `APITOOL` | Create a measurement category. |
-| `wger_create_nutrition_diary_entry` | `APITOOL` | Log a nutrition diary entry. |
-| `wger_create_nutrition_plan` | `APITOOL` | Create a nutrition plan. |
-| `wger_create_repetitions_config` | `APITOOL` | Create a repetitions config. |
-| `wger_create_rest_config` | `APITOOL` | Create a rest time config. |
-| `wger_create_rir_config` | `APITOOL` | Create a RiR config. |
-| `wger_create_routine` | `APITOOL` | Create a new routine. |
-| `wger_create_sets_config` | `APITOOL` | Create a sets config. |
-| `wger_create_slot` | `APITOOL` | Create a slot (set) in a day. |
-| `wger_create_slot_entry` | `APITOOL` | Create a slot entry (add exercise to slot). |
-| `wger_create_weight_config` | `APITOOL` | Create a weight progression config. |
-| `wger_create_weight_entry` | `APITOOL` | Log a body weight entry. |
-| `wger_create_workout_log` | `APITOOL` | Create a workout log entry. |
-| `wger_create_workout_session` | `APITOOL` | Create a workout session. Impression: 1=General discomfort, 2=Could be better, 3=Neutral, 4=Good, 5=Perfect. |
-| `wger_delete_day` | `APITOOL` | Delete a day. |
-| `wger_delete_meal` | `APITOOL` | Delete a meal. |
-| `wger_delete_meal_item` | `APITOOL` | Delete a meal item. |
-| `wger_delete_measurement` | `APITOOL` | Delete a measurement. |
-| `wger_delete_measurement_category` | `APITOOL` | Delete a measurement category. |
-| `wger_delete_nutrition_diary_entry` | `APITOOL` | Delete a nutrition diary entry. |
-| `wger_delete_nutrition_plan` | `APITOOL` | Delete a nutrition plan. |
-| `wger_delete_repetitions_config` | `APITOOL` | Delete a repetitions config. |
-| `wger_delete_rest_config` | `APITOOL` | Delete a rest config. |
-| `wger_delete_rir_config` | `APITOOL` | Delete a RiR config. |
-| `wger_delete_routine` | `APITOOL` | Delete a routine. |
-| `wger_delete_sets_config` | `APITOOL` | Delete a sets config. |
-| `wger_delete_slot` | `APITOOL` | Delete a slot. |
-| `wger_delete_slot_entry` | `APITOOL` | Delete a slot entry. |
-| `wger_delete_weight_config` | `APITOOL` | Delete a weight config. |
-| `wger_delete_weight_entry` | `APITOOL` | Delete a weight entry. |
-| `wger_delete_workout_log` | `APITOOL` | Delete a workout log. |
-| `wger_delete_workout_session` | `APITOOL` | Delete a workout session. |
-| `wger_get_day` | `APITOOL` | Get a specific day. |
-| `wger_get_days` | `APITOOL` | List all workout days. |
-| `wger_get_deletion_log` | `APITOOL` | List deletion log entries. |
-| `wger_get_equipment` | `APITOOL` | List equipment (e.g., Barbell, Dumbbell, etc.). |
-| `wger_get_equipment_item` | `APITOOL` | Get a specific equipment. |
-| `wger_get_exercise` | `APITOOL` | Get a specific exercise. |
-| `wger_get_exercise_aliases` | `APITOOL` | List exercise aliases. |
-| `wger_get_exercise_categories` | `APITOOL` | List exercise categories (e.g., Arms, Legs, etc.). |
-| `wger_get_exercise_category` | `APITOOL` | Get a specific exercise category. |
-| `wger_get_exercise_comments` | `APITOOL` | List exercise comments. |
-| `wger_get_exercise_image` | `APITOOL` | Get a specific exercise image. |
-| `wger_get_exercise_images` | `APITOOL` | List exercise images. |
-| `wger_get_exercise_info` | `APITOOL` | Get detailed exercise info (includes translations, images, muscles, etc.). |
-| `wger_get_exercise_infos` | `APITOOL` | List exercise infos. |
-| `wger_get_exercise_translations` | `APITOOL` | List exercise translations. |
-| `wger_get_exercise_videos` | `APITOOL` | List exercise videos. |
-| `wger_get_exercises` | `APITOOL` | List exercises. Supports filters: language, category, muscles, equipment, etc. |
-| `wger_get_gallery` | `APITOOL` | List progress gallery images. |
-| `wger_get_ingredient` | `APITOOL` | Get a specific ingredient. |
-| `wger_get_ingredient_images` | `APITOOL` | List ingredient images. |
-| `wger_get_ingredient_info` | `APITOOL` | Get detailed ingredient info (includes weight units). |
-| `wger_get_ingredient_weight_units` | `APITOOL` | List ingredient weight units. |
-| `wger_get_ingredients` | `APITOOL` | List ingredients. Supports filters: language, name, etc. |
-| `wger_get_languages` | `APITOOL` | List available languages. |
-| `wger_get_licenses` | `APITOOL` | List content licenses. |
-| `wger_get_max_repetitions_configs` | `APITOOL` | List max repetitions configs. |
-| `wger_get_max_rest_configs` | `APITOOL` | List max rest configs. |
-| `wger_get_max_rir_configs` | `APITOOL` | List max RiR configs. |
-| `wger_get_max_sets_configs` | `APITOOL` | List max sets configs. |
-| `wger_get_max_weight_configs` | `APITOOL` | List max weight configs. |
-| `wger_get_meal` | `APITOOL` | Get a specific meal. |
-| `wger_get_meal_item` | `APITOOL` | Get a specific meal item. |
-| `wger_get_meal_items` | `APITOOL` | List meal items. |
-| `wger_get_meals` | `APITOOL` | List meals. |
-| `wger_get_measurement` | `APITOOL` | Get a specific measurement. |
-| `wger_get_measurement_categories` | `APITOOL` | List measurement categories (e.g., Biceps, Chest, etc.). |
-| `wger_get_measurement_category` | `APITOOL` | Get a specific measurement category. |
-| `wger_get_measurements` | `APITOOL` | List body measurements. |
-| `wger_get_muscle` | `APITOOL` | Get a specific muscle. |
-| `wger_get_muscles` | `APITOOL` | List muscles. |
-| `wger_get_nutrition_diary` | `APITOOL` | List nutrition diary entries. |
-| `wger_get_nutrition_plan` | `APITOOL` | Get a specific nutrition plan. |
-| `wger_get_nutrition_plan_info` | `APITOOL` | Get detailed nutrition plan info (includes meals, items, nutritional values). |
-| `wger_get_nutrition_plans` | `APITOOL` | List nutrition plans. |
-| `wger_get_public_templates` | `APITOOL` | List public workout templates. |
-| `wger_get_repetition_units` | `APITOOL` | List repetition unit settings. |
-| `wger_get_repetitions_configs` | `APITOOL` | List repetitions configs. |
-| `wger_get_rest_configs` | `APITOOL` | List rest time configs. |
-| `wger_get_rir_configs` | `APITOOL` | List RiR configs. |
-| `wger_get_routine` | `APITOOL` | Get a specific routine by ID. |
-| `wger_get_routines` | `APITOOL` | List all routines. |
-| `wger_get_sets_configs` | `APITOOL` | List sets configs. |
-| `wger_get_slot` | `APITOOL` | Get a specific slot. |
-| `wger_get_slot_entries` | `APITOOL` | List all slot entries. |
-| `wger_get_slot_entry` | `APITOOL` | Get a specific slot entry. |
-| `wger_get_slots` | `APITOOL` | List all slots (sets). |
-| `wger_get_template` | `APITOOL` | Get a specific template. |
-| `wger_get_templates` | `APITOOL` | List user's workout templates. |
-| `wger_get_trophies` | `APITOOL` | List available trophies. |
-| `wger_get_user_profile` | `APITOOL` | Get the current user's profile. |
-| `wger_get_user_statistics` | `APITOOL` | Get user statistics (workout count, etc.). |
-| `wger_get_user_trophies` | `APITOOL` | List user's earned trophies. |
-| `wger_get_variations` | `APITOOL` | List exercise variations. |
-| `wger_get_weight_config` | `APITOOL` | Get a specific weight config. |
-| `wger_get_weight_configs` | `APITOOL` | List weight progression configs. |
-| `wger_get_weight_entries` | `APITOOL` | List body weight entries. |
-| `wger_get_weight_entry` | `APITOOL` | Get a specific weight entry. |
-| `wger_get_weight_unit_settings` | `APITOOL` | List weight unit settings. |
-| `wger_get_weight_units` | `APITOOL` | List weight units. |
-| `wger_get_workout_log` | `APITOOL` | Get a specific workout log. |
-| `wger_get_workout_logs` | `APITOOL` | List workout logs. |
-| `wger_get_workout_session` | `APITOOL` | Get a specific workout session. |
-| `wger_get_workout_sessions` | `APITOOL` | List workout sessions. |
-| `wger_search_exercises` | `APITOOL` | Search exercises. |
-| `wger_update_day` | `APITOOL` | Update a day. |
-| `wger_update_meal` | `APITOOL` | Update a meal. |
-| `wger_update_meal_item` | `APITOOL` | Update a meal item. |
-| `wger_update_measurement` | `APITOOL` | Update a measurement. |
-| `wger_update_nutrition_plan` | `APITOOL` | Update a nutrition plan. |
-| `wger_update_repetitions_config` | `APITOOL` | Update a repetitions config. |
-| `wger_update_rest_config` | `APITOOL` | Update a rest config. |
-| `wger_update_rir_config` | `APITOOL` | Update a RiR config. |
-| `wger_update_routine` | `APITOOL` | Update a routine. |
-| `wger_update_sets_config` | `APITOOL` | Update a sets config. |
-| `wger_update_slot` | `APITOOL` | Update a slot. |
-| `wger_update_slot_entry` | `APITOOL` | Update a slot entry. |
-| `wger_update_user_profile` | `APITOOL` | Update user profile. Fields: age, height, gender, etc. |
-| `wger_update_weight_config` | `APITOOL` | Update a weight config. |
-| `wger_update_weight_entry` | `APITOOL` | Update a weight entry. |
-| `wger_update_workout_log` | `APITOOL` | Update a workout log. |
-| `wger_update_workout_session` | `APITOOL` | Update a workout session. |
-
-</details>
-
-_132 per-operation tool(s) · 4 ingestion tool(s). Auto-generated — do not edit._
-<!-- MCP-TOOLS-TABLE:END -->
-
-Detailed tool schemas, parameter shapes, and validation constraints are preserved in [docs/usage.md](docs/usage.md).
-
-### Dynamic Tool Selection & Visibility
-
-This MCP server supports dynamic toolset selection and visibility filtering at runtime. This allows the operator to restrict the set of exposed tools to prevent blowing up the LLM's context window.
-
-The operator can configure tool filtering via multiple input channels:
-
-- **CLI Arguments:** Pass `--tools` or `--toolsets` (or their disabled counterparts `--disabled-tools` and `--disabled-toolsets`) during startup.
-- **Environment Variables:** Define standard environment variables:
-  - `MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS`
-  - `MCP_ENABLED_TAGS` / `MCP_DISABLED_TAGS`
-- **HTTP SSE Request Headers:** Pass custom headers during transport initialization:
-  - `x-mcp-enabled-tools` / `x-mcp-disabled-tools`
-  - `x-mcp-enabled-tags` / `x-mcp-disabled-tags`
-- **HTTP SSE Request Query Parameters:** Append query parameters directly to the operator's transport connection URL:
-  - `?tools=tool1,tool2`
-  - `?tags=tag1`
-
-When query strings or parameters are supplied, an LLM-free **Knowledge Graph resolution layer** (using `DynamicToolOrchestrator`) matches query intents against known tool tags, names, or descriptions, with safe fallback and automated 24-hour background cache refreshing.
-
----
-
-### MCP Configuration Examples
-
-<!-- MCP-CONFIG-EXAMPLES:START -->
-
-> **Install the connector-focused `[mcp]` extra.** Examples use `wger-agent[mcp]` to add
-> FastMCP / FastAPI through `scion-sdk[mcp]`; the required Meristem core
-> still carries `medulla[full]`. The `[agent-runtime]` extra additionally
-> enables model orchestration.
-
-#### stdio Transport (local IDEs — Cursor, Claude Desktop, VS Code)
-
-```json
-{
-  "mcpServers": {
-    "wger-mcp": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "wger-agent[mcp]",
-        "wger-mcp"
-      ],
-      "env": {
-        "MCP_TOOL_MODE": "intent",
-        "BODYTOOL": "True",
-        "EXERCISETOOL": "True",
-        "NUTRITIONTOOL": "True",
-        "ROUTINECONFIGTOOL": "True",
-        "ROUTINETOOL": "True",
-        "USERTOOL": "True",
-        "WGER_ACCESS_TOKEN": "your_api_token_here",
-        "WGER_INSTANCE": "https://wger.de",
-        "WGER_TOKEN": "your_api_token_here",
-        "WGER_URL": "http://localhost:8000",
-        "WORKOUTTOOL": "True"
-      }
-    }
-  }
-}
-```
-
-Runtime references require an alias-aware launcher such as Arbora. Other
-launchers must omit those entries and inject the resolved values through their
-own runtime secret boundary.
-
-#### Streamable-HTTP Transport (networked / production)
-
-```json
-{
-  "mcpServers": {
-    "wger-mcp": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "wger-agent[mcp]",
-        "wger-mcp",
-        "--transport",
-        "streamable-http",
-        "--port",
-        "8000"
-      ],
-      "env": {
-        "TRANSPORT": "streamable-http",
-        "HOST": "127.0.0.1",
-        "PORT": "8000",
-        "MCP_TOOL_MODE": "intent",
-        "BODYTOOL": "True",
-        "EXERCISETOOL": "True",
-        "NUTRITIONTOOL": "True",
-        "ROUTINECONFIGTOOL": "True",
-        "ROUTINETOOL": "True",
-        "USERTOOL": "True",
-        "WGER_ACCESS_TOKEN": "your_api_token_here",
-        "WGER_INSTANCE": "https://wger.de",
-        "WGER_TOKEN": "your_api_token_here",
-        "WGER_URL": "http://localhost:8000",
-        "WORKOUTTOOL": "True"
-      }
-    }
-  }
-}
-```
-
-Alternatively, connect to a pre-deployed Streamable-HTTP instance by `url`:
-
-```json
-{
-  "mcpServers": {
-    "wger-mcp": {
-      "url": "http://localhost:8000/wger-mcp/mcp"
-    }
-  }
-}
-```
-
-Run a reviewed container image as a least-privilege stdio child (no
-listener or published port):
+## Use it through Arbora
 
 ```bash
-docker run -i --rm \
-  --read-only \
-  --cap-drop=ALL \
-  --security-opt=no-new-privileges \
-  --pids-limit=256 \
-  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
-  -e TRANSPORT=stdio \
-  -e MCP_TOOL_MODE=intent \
-  -e BODYTOOL=True \
-  -e EXERCISETOOL=True \
-  -e NUTRITIONTOOL=True \
-  -e ROUTINECONFIGTOOL=True \
-  -e ROUTINETOOL=True \
-  -e USERTOOL=True \
-  -e WGER_ACCESS_TOKEN=your_api_token_here \
-  -e WGER_INSTANCE=https://wger.de \
-  -e WGER_TOKEN=your_api_token_here \
-  -e WGER_URL=http://localhost:8000 \
-  -e WORKOUTTOOL=True \
-  registry.example.invalid/wger-agent@sha256:<digest> wger-mcp
+arbora plugin install --harness <harness>
 ```
 
-For containerized network HTTP, supply an authenticated TLS ingress (or
-direct server TLS), exact `MCP_ALLOWED_HOSTS`, and an exact trusted-proxy
-CIDR policy through the operator-owned deployment profile. The generator
-does not emit an unauthenticated non-loopback listener.
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="Wger tools")`. Arbora serves this connector as the fleet server `wger-agent`.
 
-_Auto-generated from the code-read env surface (`MCP_TOOL_MODE` + package vars) — do not edit._
-<!-- MCP-CONFIG-EXAMPLES:END -->
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `wger-agent`, or start it yourself as below.
 
-<!-- BEGIN GENERATED: additional-deployment-options -->
-### Additional Deployment Options
-
-`wger-agent` can run as a local stdio process or container, or behind a remote
-network boundary. The
-[Deployment guide](https://knuckles-team.github.io/wger-agent/deployment/) carries
-the detailed transport contract.
-
-- **Local container** — launch a reviewed immutable image as a least-privilege
-  stdio child with no listener or published port.
-- **Remote URL** — connect through an operator-supplied authenticated HTTPS
-  ingress. Keep its URL, outbound identity references, trust profile, and exact
-  `MCP_ALLOWED_HOSTS` in `AgentConfig`.
-<!-- END GENERATED: additional-deployment-options -->
-
----
-
-## Agent
-
-This repository features a fully integrated Pydantic AI Graph Agent. It communicates over the **Agent Control Protocol (ACP)** and interacts smoothly with the **Agent Web UI (AG-UI)** and Terminal interface.
-
-### Running the Agent CLI
-To start the interactive command-line agent:
+Without Arbora, install the package and start the server yourself:
 
 ```bash
-# Set credentials
-export WGER_URL="your_value"
-export WGER_TOKEN="your_value"
-
-# Run the agent server
-wger-agent --provider openai --model-id gpt-4o
+pip install wger-agent
+WGER_TOKEN=your-api-token wger-agent --transport stdio
 ```
 
-### Docker Compose Orchestration
-The following `docker/agent.compose.yml` configures the Agent, Web UI, and Terminal Interface together:
+## Example
 
-```yaml
-version: '3.8'
+Returns exercises whose name matches squat; nothing is changed.
 
-services:
-  wger-agent-mcp:
-    image: example/wger-agent:mcp
-    container_name: wger-agent-mcp
-    hostname: wger-agent-mcp
-    restart: always
-    env_file:
-      - ../.env
-    environment:
-      - PYTHONUNBUFFERED=1
-      - HOST=0.0.0.0
-      - PORT=8000
-      - TRANSPORT=streamable-http
-    ports:
-      - "8000:8000"
-    healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
-
-  wger-agent-agent:
-    image: example/wger-agent@sha256:<digest>
-    container_name: wger-agent-agent
-    hostname: wger-agent-agent
-    restart: always
-    depends_on:
-      - wger-agent-mcp
-    env_file:
-      - ../.env
-    command: [ "wger-agent" ]
-    environment:
-      - PYTHONUNBUFFERED=1
-      - HOST=0.0.0.0
-      - PORT=9004
-      - MCP_URL=http://wger-agent-mcp:8000/mcp
-      - PROVIDER=${PROVIDER:-openai}
-      - MODEL_ID=${MODEL_ID:-gpt-4o}
-      - ENABLE_WEB_UI=True
-      - ENABLE_OTEL=True
-    ports:
-      - "9004:9004"
-    healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9004/health')"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
-
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "wger-agent",
+        "tool": "wger_search_exercises",
+        "arguments": {"term": "squat"},
+    },
+)
 ```
 
-Detailed graph node architecture explanations, custom skill configurations, and agentic trace guides are available in [docs/deployment.md](docs/deployment.md).
+## Tools by purpose
 
----
+136 tools; 74 only read and change nothing. The last column names every tool that changes or removes data.
 
-## Security & Governance
+| Purpose | What you can do | Tools that change or remove data |
+|---|---|---|
+| Exercise catalogue | Search and read exercises with their images, videos, translations, categories, muscles, equipment and variations. | none |
+| Routines | Build routines from days, slots and exercise entries with their sets, repetitions, weight, rest and effort settings, and browse workout templates. | `wger_create_day`, `wger_create_max_repetitions_config`, `wger_create_max_rest_config`, `wger_create_max_rir_config`, `wger_create_max_sets_config`, `wger_create_max_weight_config`, `wger_create_repetitions_config`, `wger_create_rest_config`, `wger_create_rir_config`, `wger_create_routine`, `wger_create_sets_config`, `wger_create_slot`, `wger_create_slot_entry`, `wger_create_weight_config`, `wger_delete_day`, `wger_delete_repetitions_config`, `wger_delete_rest_config`, `wger_delete_rir_config`, `wger_delete_routine`, `wger_delete_sets_config`, `wger_delete_slot`, `wger_delete_slot_entry`, `wger_delete_weight_config`, `wger_update_day`, `wger_update_repetitions_config`, `wger_update_rest_config`, `wger_update_rir_config`, `wger_update_routine`, `wger_update_sets_config`, `wger_update_slot`, `wger_update_slot_entry`, `wger_update_weight_config` |
+| Workout logs | Record, read, update and delete workout sessions and the sets you logged in them. | `wger_create_workout_log`, `wger_create_workout_session`, `wger_delete_workout_log`, `wger_delete_workout_session`, `wger_update_workout_log`, `wger_update_workout_session` |
+| Nutrition | Manage nutrition plans, meals and meal items, keep a food diary, and look up ingredients. | `wger_create_meal`, `wger_create_meal_item`, `wger_create_nutrition_diary_entry`, `wger_create_nutrition_plan`, `wger_delete_meal`, `wger_delete_meal_item`, `wger_delete_nutrition_diary_entry`, `wger_delete_nutrition_plan`, `wger_update_meal`, `wger_update_meal_item`, `wger_update_nutrition_plan` |
+| Body weight and measurements | Log and read body weight, custom measurements and their categories, and view the progress gallery. | `wger_create_measurement`, `wger_create_measurement_category`, `wger_create_weight_entry`, `wger_delete_measurement`, `wger_delete_measurement_category`, `wger_delete_weight_entry`, `wger_update_measurement`, `wger_update_weight_entry` |
+| Profile and trophies | Read and update your profile, see your statistics and the trophies you have earned. | `wger_update_user_profile` |
+| Reference data | Read languages, licences, units and the log of deleted records. | none |
+| Knowledge graph | Load exercises, routines, workout sessions and nutrition plans into the knowledge graph. | `wger_ingest_exercises`, `wger_ingest_nutrition_plans`, `wger_ingest_routines`, `wger_ingest_workout_sessions` |
 
-Built directly upon the enterprise-ready [`scion-sdk`](https://github.com/Knuckles-Team/scion-sdk) core, standard security parameters are fully supported:
+## Settings
 
-### Access Control & Policy Enforcement
-- **Eunomia Policies:** Fine-grained, policy-driven tool authorization. Supports `none`, local `embedded` (`mcp_policies.json`), or centralized `remote` modes.
-- **OIDC Token Delegation:** Compliant with RFC 8693 token exchange for flowing authenticating user credentials from Web UI / ACP → Agent → MCP.
-- **Scoped Credentials:** Execution context runs restricted to the specific caller identity.
+| Setting | Required | What it does |
+|---|---|---|
+| `WGER_URL` | no | Address of your wger server; defaults to the public wger.de. |
+| `WGER_TOKEN` | yes | Your wger API token, found in your account settings. |
 
-### Runtime Security Grid
-| Feature | Feature | Enablement |
-|---------|---------------|------------|
-| **Tool Guard** | Sensitivity inspection with human-in-the-loop validation | Enabled by default |
-| **Prompt Injection Defense** | Input scanning, repetition monitoring, and recursive loop blocks | Enabled by default |
-| **Context Safety Guard** | Stuck-loop detectors and contextual overflow preemptive alerts | Enabled by default |
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
 
----
-
-## Environment Variables
-
-<!-- ENV-VARS-TABLE:START -->
-
-#### Package environment variables
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `HOST` | `0.0.0.0` |  |
-| `PORT` | `8000` |  |
-| `TRANSPORT` | `stdio` | options: stdio, streamable-http, sse |
-| `ENABLE_OTEL` | `True` |  |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://localhost:8080/api/public/otel` |  |
-| `OTEL_EXPORTER_OTLP_PUBLIC_KEY` | secret-injected |  |
-| `OTEL_EXPORTER_OTLP_SECRET_KEY` | secret-injected |  |
-| `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` |  |
-| `EUNOMIA_TYPE` | `none` | options: none, embedded, remote |
-| `EUNOMIA_POLICY_FILE` | `mcp_policies.json` |  |
-| `EUNOMIA_REMOTE_URL` | `http://eunomia-server:8000` |  |
-| `WGER_URL` | `http://localhost:8000` | Wger instance base URL (preferred) |
-| `WGER_INSTANCE` | `https://wger.de` | Wger instance base URL (fallback when WGER_URL is unset) |
-| `WGER_TOKEN` | secret-injected | Wger API token (preferred auth) |
-| `WGER_ACCESS_TOKEN` | secret-injected | Wger API token (fallback when WGER_TOKEN is unset) |
-| `TLS_PROFILE` | `private-ca` | AgentConfig named transport profile |
-| `TLS_PROFILE_REF` | `secret://transport/provider` | Direct runtime profile reference |
-| `TLS_PROFILES_REF` | `secret://transport/catalog` | Named runtime profile catalog |
-| `ROUTINETOOL` | `True` |  |
-| `ROUTINECONFIGTOOL` | `True` |  |
-| `EXERCISETOOL` | `True` |  |
-| `WORKOUTTOOL` | `True` |  |
-| `NUTRITIONTOOL` | `True` |  |
-| `BODYTOOL` | `True` |  |
-| `USERTOOL` | `True` |  |
-
-#### Inherited scion-sdk variables (apply to every connector)
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `MCP_TOOL_MODE` | `intent` | Tool surface: `intent` \| `condensed` \| `verbose` \| `both` |
-| `MCP_ENABLED_TOOLS` | — | Comma-separated tool allow-list |
-| `MCP_DISABLED_TOOLS` | — | Comma-separated tool deny-list |
-| `MCP_ENABLED_TAGS` | — | Comma-separated tag allow-list |
-| `MCP_DISABLED_TAGS` | — | Comma-separated tag deny-list |
-| `MCP_CLIENT_AUTH` | — | Outbound MCP child auth: `oidc-client-credentials` \| `basic` \| `none` |
-| `OIDC_CLIENT_ID` | — | OIDC client id (service-account auth) |
-| `OIDC_CLIENT_SECRET_REF` | `secret://identity/oidc-client-secret` | Runtime secret reference for the OIDC service account |
-| `MCP_BASIC_AUTH_USERNAME` | — | HTTP Basic username (`MCP_CLIENT_AUTH=basic`) |
-| `MCP_BASIC_AUTH_PASSWORD_REF` | `secret://identity/mcp-basic-password` | Runtime secret reference for HTTP Basic auth (`MCP_CLIENT_AUTH=basic`) |
-| `DEBUG` | `False` | Verbose logging |
-| `PYTHONUNBUFFERED` | `1` | Unbuffered stdout (recommended in containers) |
-| `MCP_URL` | `http://localhost:8000/mcp` | URL of the MCP server the agent connects to |
-| `PROVIDER` | `openai` | LLM provider for the agent |
-| `MODEL_ID` | `gpt-4o` | Model id for the agent |
-| `ENABLE_WEB_UI` | `True` | Serve the AG-UI web interface |
-
-_25 package + 16 inherited variable(s). Auto-generated from `.env.example` + the shared scion-sdk set — do not edit._
-<!-- ENV-VARS-TABLE:END -->
-
-
-Every variable the server reads, grouped by purpose.
-
-### Connection & Credentials
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `WGER_URL` | Base URL of the Wger Workout Manager instance (preferred) | `http://localhost:8000` |
-| `WGER_INSTANCE` | Base URL fallback when `WGER_URL` is unset | `https://wger.de` |
-| `WGER_TOKEN` | Wger API token (preferred auth) | — |
-| `WGER_ACCESS_TOKEN` | Wger API token fallback when `WGER_TOKEN` is unset | — |
-| `TLS_PROFILE` / `TLS_PROFILE_REF` | AgentConfig transport profile selector; peer verification is mandatory | — |
-
-### MCP server / transport
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `TRANSPORT` | `stdio`, `streamable-http`, or `sse` | `stdio` |
-| `HOST` | Bind host (HTTP transports) | `0.0.0.0` |
-| `PORT` | Bind port (HTTP transports) | `8000` |
-| `MCP_TOOL_MODE` | Tool surface: `intent`, `verbose`, or `both` | `intent` |
-| `MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS` | Comma-separated tool allow/deny list | — |
-| `MCP_ENABLED_TAGS` / `MCP_DISABLED_TAGS` | Comma-separated tag allow/deny list | — |
-| `PYTHONUNBUFFERED` | Unbuffered stdout (recommended in containers) | `1` |
-
-### Tool toggles
-The ingestion tools can be disabled with `INGESTTOOL=false`.
-The full list is in the [Available MCP Tools](#available-mcp-tools) table above.
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ROUTINETOOL` | Enable the routine tool | `True` |
-| `ROUTINECONFIGTOOL` | Enable the routine-config tool | `True` |
-| `EXERCISETOOL` | Enable the exercise tool | `True` |
-| `WORKOUTTOOL` | Enable the workout tool | `True` |
-| `NUTRITIONTOOL` | Enable the nutrition tool | `True` |
-| `BODYTOOL` | Enable the body-measurement tool | `True` |
-| `USERTOOL` | Enable the user tool | `True` |
-
-### Telemetry & governance
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ENABLE_OTEL` | Enable OpenTelemetry export | `True` |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector endpoint | — |
-| `OTEL_EXPORTER_OTLP_PUBLIC_KEY` / `OTEL_EXPORTER_OTLP_SECRET_KEY` | OTLP auth keys | — |
-| `OTEL_EXPORTER_OTLP_PROTOCOL` | OTLP protocol (e.g. `http/protobuf`) | — |
-| `EUNOMIA_TYPE` | Authorization mode: `none`, `embedded`, `remote` | `none` |
-| `EUNOMIA_POLICY_FILE` | Embedded policy file | `mcp_policies.json` |
-| `EUNOMIA_REMOTE_URL` | Remote Eunomia server URL | — |
-
-### Agent CLI (full `[agent]` runtime only)
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `MCP_URL` | URL of the MCP server the agent connects to | `http://localhost:8000/mcp` |
-| `PROVIDER` | LLM provider (e.g. `openai`) | `openai` |
-| `MODEL_ID` | Model id (e.g. `gpt-4o`) | `gpt-4o` |
-| `ENABLE_WEB_UI` | Serve the AG-UI web interface | `True` |
-
-See [`.env.example`](.env.example) for a copy-paste starting point.
-
----
-
-## Installation
-
-Pick the extra that matches what the operator want to run:
-
-| Extra | Installs | Use when |
-|-------|----------|----------|
-| `wger-agent[mcp]` | Connector-focused MCP server (`scion-sdk[mcp]` — FastMCP/FastAPI + `medulla[full]`) | The operator only run the **MCP server** (smallest install / image) |
-| `wger-agent[agent]` | Agent runtime (`scion-sdk[agent-runtime,logfire]` — model orchestration + `medulla[full]`) | The operator run the **integrated agent** |
-| `wger-agent[all]` | Everything (`mcp` + `agent` + `logfire`) | Development / both surfaces |
+## Development
 
 ```bash
-# Connector-focused MCP server (includes the shared graph engine)
-uv pip install "wger-agent[mcp]"
-
-# Agent runtime (adds model orchestration to the shared graph engine)
-uv pip install "wger-agent[agent]"
-
-# Everything (development)
-uv pip install "wger-agent[all]"      # or: python -m pip install "wger-agent[all]"
+scripts/bootstrap.sh
+uv run pytest
 ```
 
-### Container images (`:mcp` vs `:agent`)
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
 
-One multi-stage `docker/Dockerfile` builds two right-sized images, selected by `--target`:
+## License
 
-| Image tag | Build target | Contents | Entrypoint |
-|-----------|--------------|----------|------------|
-| `example/wger-agent:mcp` | `--target mcp` | `wger-agent[mcp]` — **connector-focused**, includes `medulla[full]`; no model-orchestration stack | `wger-mcp` |
-| `example/wger-agent@sha256:<digest>` | `--target agent` (default) | `wger-agent[agent]` — **agent runtime**, model orchestration + `medulla[full]` | `wger-agent` |
-
-```bash
-docker build --target mcp   -t example/wger-agent:mcp    docker/   # connector-focused MCP server
-docker build --target agent -t example/wger-agent:agent-local docker/   # agent runtime
-```
-
-`docker/mcp.compose.yml` runs the connector-focused `:mcp` server; `docker/agent.compose.yml` runs the
-agent (`immutable agent digest`) with a co-located `:mcp` sidecar.
-
-### Knowledge-graph database (`medulla`)
-
-Both `[mcp]` and `[agent]` carry the **medulla** engine through the required
-Meristem core dependency (`medulla[full]`). The `[mcp]` extra keeps
-the server connector-focused; `[agent]` also enables model orchestration. Local
-deployments can use the bundled engine. For production or shared state, run
-**medulla as a dedicated database service** and configure the runtime to use it.
-Deployment recipes (single-node + Raft HA), connection configuration, and architecture
-diagrams are documented in the
-[medulla deployment guide](https://knuckles-team.github.io/medulla/deployment/).
-
----
-
-## Documentation
-
-The complete documentation is published as the
-[official documentation site](https://knuckles-team.github.io/wger-agent/) and is the
-recommended reference for installation, deployment, and day-to-day operation.
-
-| Page | Contents |
-|---|---|
-| [Installation](https://knuckles-team.github.io/wger-agent/installation/) | pip, source, extras, prebuilt Docker image |
-| [Deployment](https://knuckles-team.github.io/wger-agent/deployment/) | run the MCP and agent servers, Compose, Caddy + Technitium, env config |
-| [Usage](https://knuckles-team.github.io/wger-agent/usage/) | the MCP tools, the `WgerApi` client, the agent CLI |
-| [Backing Platform](https://knuckles-team.github.io/wger-agent/platform/) | deploy the Wger Workout Manager with Docker |
-| [Overview](https://knuckles-team.github.io/wger-agent/overview/) | the standardized agent-package pattern |
-| [Concepts](https://knuckles-team.github.io/wger-agent/concepts/) | concept registry (`CONCEPT:WGER-*`) |
-
----
-
-## Repository Owners
-
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
-
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
-
----
-
-## Contribute
-
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Run test suites using `pytest`
-
-<!-- BEGIN scion-sdk-deployment (generated; do not edit between markers) -->
-
-## Deploy with `scion-sdk-deployment`
-
-Provision this package with the consolidated **`scion-sdk-deployment`**
-workflow. It selects an installed-package, editable-source, or immutable-container
-path; records only runtime secret and TLS-profile references in `AgentConfig`; and
-runs doctor, registration, policy, observability, and rollback gates. Ask your agent
-to **"deploy `wger-agent` with scion-sdk-deployment"**.
-
-| Install mode | Command |
-|------|---------|
-| Installed package | `uv tool install "wger-agent[mcp]"`, then run `wger-mcp` |
-| Editable source | `uv pip install -e ".[agent]"`, then run `wger-mcp` |
-| Immutable container | deploy `registry.example.invalid/wger-agent@sha256:<digest>` through the operator-selected orchestrator |
-
-The repository embeds no deployment profile, credential value, certificate path, or
-environment-specific endpoint. Supply those at runtime through `AgentConfig` and the
-configured secret provider.
-
-<!-- END scion-sdk-deployment -->
-
-<!-- GOVERNED-CAPABILITY:START -->
-## Governed capability contract
-
-This package ships a compact canonical skill surface with specialist procedures
-kept as referenced workflows. The current MCP tools, skill metadata,
-`connector_manifest.yml`, ontology, mappings, shapes, fixtures, migrations,
-tool-schema fingerprints, and certification metadata form one versioned
-capability contract. Validate them together; do not rely on stale tool names or
-historical per-task skill wrappers.
-
-Runtime endpoints, credentials, certificate trust, tenant identity, retention,
-and observability policy are deployment inputs and are never packaged values.
-See [Configuration, trust, and privacy](docs/configuration.md) before enabling a
-network transport, connector ingestion, Arbora delegation, or trace export.
-<!-- GOVERNED-CAPABILITY:END -->
+MIT. See [LICENSE](LICENSE).
