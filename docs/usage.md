@@ -34,7 +34,7 @@ environment via `get_client()`:
 ```python
 from wger_agent.auth import get_client
 
-api = get_client()  # reads WGER_URL / WGER_API_KEY from the environment / .env
+api = get_client()  # reads WGER_URL / WGER_TOKEN from the environment / .env
 
 # Reads
 exercises = api.search_exercises("bench press")
@@ -75,7 +75,7 @@ domain, then a domain node runs against the MCP server.
 
 ```bash
 export WGER_URL=https://your-wger:8000
-export WGER_API_KEY=your_api_key
+export WGER_TOKEN=your_api_key
 export MCP_URL=http://localhost:8000/mcp
 
 wger-agent --provider openai --model-id gpt-4o

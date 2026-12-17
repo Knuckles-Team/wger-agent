@@ -75,13 +75,13 @@ curl http://localhost:8000/api/v2/
 ```
 
 Create an API token from the Wger web console (Settings → API), or via the REST
-token endpoint, and use it as `WGER_API_KEY`.
+token endpoint, and use it as `WGER_TOKEN`.
 
 ## Connect wger-agent
 
 ```bash
 export WGER_URL=http://localhost:8000
-export WGER_API_KEY=your_api_key
+export WGER_TOKEN=your_api_key
 
 wger-mcp --transport streamable-http --host 0.0.0.0 --port 8001
 ```
@@ -119,7 +119,7 @@ services:
     depends_on: [wger]
     environment:
       - WGER_URL=http://wger:80
-      - WGER_API_KEY=your_api_key
+      - WGER_TOKEN=your_api_key
       - TRANSPORT=streamable-http
       - HOST=0.0.0.0
       - PORT=8001

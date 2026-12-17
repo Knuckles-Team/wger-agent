@@ -55,7 +55,7 @@ docker pull example/wger-agent@sha256:<digest>
 
 docker run --rm -i \
   -e WGER_URL=https://your-wger:8000 \
-  -e WGER_API_KEY=your_api_key \
+  -e WGER_TOKEN=your_api_key \
   example/wger-agent@sha256:<digest>        # stdio transport (default)
 ```
 

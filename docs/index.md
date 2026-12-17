@@ -50,7 +50,7 @@ Connect it to a Wger instance:
 
 ```bash
 export WGER_URL=https://your-wger:8000
-export WGER_API_KEY=your_api_key
+export WGER_TOKEN=your_api_key
 wger-mcp --transport streamable-http --host 0.0.0.0 --port 8000
 ```
 

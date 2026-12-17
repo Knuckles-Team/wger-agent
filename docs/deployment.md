@@ -109,9 +109,10 @@ curl -s http://localhost:8000/health        # {"status":"OK"}
 | Var | Default | Meaning |
 |---|---|---|
 | `WGER_URL` | `https://wger.de` | Wger instance base URL |
-| `WGER_API_KEY` | _(none)_ | Wger API token |
-| `WGER_DEFAULT_EMAIL` | _(none)_ | Default account email |
-| `WGER_DEFAULT_PASSWORD` | _(none)_ | Default account password |
+| `WGER_INSTANCE` | `https://wger.de` | Base URL fallback when `WGER_URL` is unset |
+| `WGER_TOKEN` | _(none)_ | Wger API token |
+| `WGER_ACCESS_TOKEN` | _(none)_ | API token fallback when `WGER_TOKEN` is unset |
+| `TLS_PROFILE` / `TLS_PROFILE_REF` | _(none)_ | AgentConfig transport profile selector; peer verification is mandatory |
 | `TRANSPORT` | `stdio` | `stdio`, `streamable-http`, or `sse` |
 | `HOST` | `0.0.0.0` | Bind address (HTTP transports) |
 | `PORT` | `8000` | Bind port (HTTP transports) |
@@ -168,7 +169,7 @@ the relevant tool domain.
 
 ```bash
 export WGER_URL=https://your-wger:8000
-export WGER_API_KEY=your_api_key
+export WGER_TOKEN=your_api_key
 export MCP_URL=http://wger-agent-mcp:8000/mcp
 
 wger-agent --provider openai --model-id gpt-4o
@@ -279,7 +280,7 @@ Add to the operator's client's `mcp_config.json`:
       "args": ["--from", "wger-agent", "wger-mcp"],
       "env": {
         "WGER_URL": "https://your-wger:8000",
-        "WGER_API_KEY": "your_api_key"
+        "WGER_TOKEN": "your_api_key"
       }
     }
   }
