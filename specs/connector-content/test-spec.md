@@ -6,6 +6,11 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces` | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-002 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+| T-003 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `wger-data-steward` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `wger-nutrition-coach` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `wger-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `wger-progress-tracker` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `wger-workout-planner` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

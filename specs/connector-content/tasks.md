@@ -9,3 +9,8 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T003 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R003 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T004 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R004 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T005 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R005 Emit the peer edges of a nutrition target on the shared meal-nutrition contract and bind the tests.
+- [ ] T006 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R006 Data steward agent: keep wellness records in the knowledge graph in step with wger.
+- [ ] T007 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R007 Nutrition coach agent.
+- [ ] T008 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R008 wger operator agent.
+- [ ] T009 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R009 Progress tracker agent: record workouts, body weight and measurements and report progress trends.
+- [ ] T010 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R010 Workout planner agent.

@@ -44,11 +44,21 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 
 - **FR-001**: Default content. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The pack extends only the core ontology. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Data steward agent: keep wellness records in the knowledge graph in step with wger. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R006`.
+- **FR-004**: Nutrition coach agent. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R007`.
+- **FR-005**: wger operator agent. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Progress tracker agent: record workouts, body weight and measurements and report progress trends. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R009`.
+- **FR-007**: Workout planner agent. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R010`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `wger-data-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R006`.
+- **SC-004**: The prompt `wger-nutrition-coach` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R007`.
+- **SC-005**: The prompt `wger-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R008`.
+- **SC-006**: The prompt `wger-progress-tracker` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R009`.
+- **SC-007**: The prompt `wger-workout-planner` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R010`.
 
 ## Assumptions
 
@@ -86,3 +96,8 @@ The nutrition target classes join with the classes other fleet connectors serve 
 |---|---|---|---|---|
 | FR-001 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-003 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |

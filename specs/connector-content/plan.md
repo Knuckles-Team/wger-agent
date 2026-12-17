@@ -277,6 +277,11 @@ None. The constitution check passed.
 
 - `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001`: `wger-mcp` in `pyproject.toml` runs `wger_agent.mcp_server:mcp_server`, which builds the server from the `scion_sdk.connector` entry point `wger_agent:connector` (`wger_agent/__init__.py:102`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`: the ontology loader reads `wger_agent/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+- `CONN-WGER-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `wger_agent/prompts/wger-data-steward.json` served by the SDK from the package.
+- `CONN-WGER-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `wger_agent/prompts/wger-nutrition-coach.json` served by the SDK from the package.
+- `CONN-WGER-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `wger_agent/prompts/wger-operator.json` served by the SDK from the package.
+- `CONN-WGER-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `wger_agent/prompts/wger-progress-tracker.json` served by the SDK from the package.
+- `CONN-WGER-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `wger_agent/prompts/wger-workout-planner.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
