@@ -10,4 +10,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T004 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R004 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T005 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R005 Emit the peer edges of a nutrition target on the shared meal-nutrition contract and bind the tests.
 - [x] T006 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R021 Serve the three admin account actions of `wger_user` as typed `NOT_SUPPORTED_UPSTREAM` refusals.
-- [ ] T007 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R022 Serve `describe_account_model` on `wger_user`: the closed record of what the upstream can and cannot do.
+- [x] T007 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R022 Serve `describe_account_model` on `wger_user`: the closed record of what the upstream can and cannot do.

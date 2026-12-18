@@ -1225,6 +1225,16 @@ CONTRACTS = (
         "plan-account-provisioning",
         (
             ToolStep(
+                "wger_user_describe_account_model",
+                result=(
+                    "lookup",
+                    "create",
+                    "disable",
+                    "provisioning",
+                    "own_profile_readable",
+                ),
+            ),
+            ToolStep(
                 "wger_user_find_user",
                 result=("reason",),
                 refusals=(
@@ -1579,6 +1589,7 @@ LINKS = (
     SurfaceLink(
         "plan-account-provisioning",
         tools=(
+            "wger_user_describe_account_model",
             "wger_user_find_user",
             "wger_user_ensure_user",
             "wger_user_set_user_state",

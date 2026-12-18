@@ -149,7 +149,8 @@
       "wger_ingest_nutrition_plans",
       "wger_user_find_user",
       "wger_user_ensure_user",
-      "wger_user_set_user_state"
+      "wger_user_set_user_state",
+      "wger_user_describe_account_model"
     ],
     "skills": [
       "wger-exercise-library",

@@ -19,7 +19,7 @@ Profile, statistics and instance reference data that the other wger skills depen
 - Read the profile (`wger_get_user_profile`) before programming for age, height or unit preferences.
 - Update the profile (`wger_update_user_profile`) when the user states new values.
 - Resolve a language id, unit id or license id used by other records.
-- Plan account provisioning: the admin account actions (`wger_user_find_user`, `wger_user_ensure_user`, `wger_user_set_user_state`) answer the typed refusal `NOT_SUPPORTED_UPSTREAM` with the closed alternative `first_sign_in` for create and `identity_group` for disable, because the upstream serves the token owner's profile only.
+- Plan account provisioning: read the account model with `wger_user_describe_account_model` (the three capability flags are false, provisioning is `first_sign_in`, and `own_profile_readable` is true only when the caller's own token reads its profile). The admin account actions (`wger_user_find_user`, `wger_user_ensure_user`, `wger_user_set_user_state`) answer the typed refusal `NOT_SUPPORTED_UPSTREAM` with the closed alternative `first_sign_in` for create and `identity_group` for disable, because the upstream serves the token owner's profile only.
 
 ## When NOT to use
 - Exercise search, routines, sessions, nutrition or body measurements; use the skill for that area.
@@ -57,6 +57,7 @@ One typed tool per API operation.
 | `wger_user_find_user` | Admin account lookup. Answers `NOT_SUPPORTED_UPSTREAM` before any request; alternative `first_sign_in`. |
 | `wger_user_ensure_user` | Admin account create. Answers `NOT_SUPPORTED_UPSTREAM` before any request; alternative `first_sign_in`. |
 | `wger_user_set_user_state` | Admin account state change. Answers `NOT_SUPPORTED_UPSTREAM` before any request; alternative `identity_group`. |
+| `wger_user_describe_account_model` | The closed account-model record: lookup, create and disable are false, provisioning is `first_sign_in`, own_profile_readable reports whether the caller's own token reads its profile. |
 
 ## Gotchas
 - `language` and unit fields on other records are numeric ids; resolve them here, not by guessing.

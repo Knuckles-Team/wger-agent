@@ -5,8 +5,8 @@ CONCEPT:AU-KG.ingest.enterprise-source-extractor. The API operations are derived
 the SDK, one typed tool per client method. This module holds the connector's own
 tools: the ingestion tools, each listing one wger modality through the real client
 and pushing it into the medulla knowledge graph as typed OWL nodes (best-effort:
-``ingested`` is ``None`` when no KG engine is reachable), and the condensed
-``wger_user`` tool that serves the account operations of the user system.
+``ingested`` is ``None`` when no KG engine is reachable), and the ``wger_user``
+account tool whose actions the SDK serves one tool per action.
 """
 
 from collections.abc import Callable
@@ -19,6 +19,7 @@ from scion_sdk.exceptions import RefusalError
 from scion_sdk.mcp.action_dispatch import resolve_action
 
 from wger_agent.auth import get_client
+from wger_agent.response_models import AccountModel
 
 
 def _list_filters(
@@ -130,6 +131,28 @@ def _account_refusal(alternative: str, detail: str) -> Callable[[Any], Any]:
     return refuse
 
 
+def _profile_readable(client: Any) -> bool:
+    """True when the caller's own token reads its profile."""
+    try:
+        client.get_user_profile()
+    except Exception:
+        return False
+    return True
+
+
+def _describe_account_model(client: Any) -> AccountModel:
+    """Return the closed account-model record of the wger user system.
+
+    The record is constant: the upstream can look up, create and disable no
+    other account, and an account appears at the person's first sign-in. The
+    one read is the caller's own profile: ``own_profile_readable`` is true
+    only when the caller's own token reads its profile, and a failing read
+    answers false instead of an error. The record holds no user list, token
+    or e-mail.
+    """
+    return AccountModel(own_profile_readable=_profile_readable(client))
+
+
 _USER_ACTIONS: dict[str, Callable[[Any], Any]] = {
     "find_user": _account_refusal(
         "first_sign_in", "operation to look up another person's account"
@@ -140,6 +163,7 @@ _USER_ACTIONS: dict[str, Callable[[Any], Any]] = {
     "set_user_state": _account_refusal(
         "identity_group", "operation to change another person's account state"
     ),
+    "describe_account_model": _describe_account_model,
 }
 
 
@@ -150,10 +174,12 @@ def register_user_tools(mcp: FastMCP):
     async def wger_user(
         action: str = Field(
             description=(
-                "One of: find_user, ensure_user, set_user_state. The three "
-                "admin account actions answer the typed refusal "
-                "NOT_SUPPORTED_UPSTREAM with the closed alternative "
-                "first_sign_in for create and identity_group for disable."
+                "One of: find_user, ensure_user, set_user_state, "
+                "describe_account_model. The three admin account actions "
+                "answer the typed refusal NOT_SUPPORTED_UPSTREAM with the "
+                "closed alternative first_sign_in for create and "
+                "identity_group for disable. describe_account_model returns "
+                "the closed account-model record."
             )
         ),
         client=Depends(get_client),
@@ -165,6 +191,10 @@ def register_user_tools(mcp: FastMCP):
         before any request, with the closed alternative first_sign_in for
         create and identity_group for disable, so an orchestrator plans around
         the refusal instead of concluding that the tool is missing.
+        describe_account_model returns the closed account-model record: the
+        three capability flags are false, provisioning is first_sign_in, and
+        own_profile_readable is true only when the caller's own token reads
+        its profile.
         """
         canonical = resolve_action(action, list(_USER_ACTIONS), service="wger_user")
         if isinstance(canonical, dict):
