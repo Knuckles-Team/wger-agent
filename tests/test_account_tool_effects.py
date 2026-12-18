@@ -13,6 +13,7 @@ argument is only the second approval layer.
 from __future__ import annotations
 
 import asyncio
+import secrets
 from typing import Any
 
 import pytest
@@ -97,7 +98,9 @@ def test_an_unapproved_admin_write_changes_nothing(
     mock_requests_session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("SCION_ALLOW_DESTRUCTIVE", raising=False)
-    client = WgerApi(base_url="https://wger.example.test", token="test-token-only")
+    client = WgerApi(
+        base_url="https://wger.example.test", token=secrets.token_urlsafe(16)
+    )
     for method in _TRANSPORT_METHODS:
         getattr(mock_requests_session, method).reset_mock()
 

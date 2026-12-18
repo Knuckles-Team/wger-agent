@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import secrets
+
 import pytest
 from scion_sdk.exceptions import RefusalError
 
@@ -16,7 +18,9 @@ _TRANSPORT_METHODS = ("get", "post", "put", "patch", "delete")
 def test_admin_account_actions_refuse_not_supported_upstream_without_a_request(
     mock_requests_session,
 ) -> None:
-    client = WgerApi(base_url="https://wger.example.test", token="test-token-only")
+    client = WgerApi(
+        base_url="https://wger.example.test", token=secrets.token_urlsafe(16)
+    )
     for method in _TRANSPORT_METHODS:
         getattr(mock_requests_session, method).reset_mock()
 
@@ -39,7 +43,9 @@ def test_admin_account_actions_refuse_not_supported_upstream_without_a_request(
 def test_describe_account_model_is_closed_and_holds_no_user_data(
     mock_requests_session,
 ) -> None:
-    client = WgerApi(base_url="https://wger.example.test", token="test-token-only")
+    client = WgerApi(
+        base_url="https://wger.example.test", token=secrets.token_urlsafe(16)
+    )
 
     record = _USER_ACTIONS["describe_account_model"](client).model_dump()
     fields = {"lookup", "create", "disable", "provisioning", "own_profile_readable"}
