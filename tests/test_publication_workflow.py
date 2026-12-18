@@ -72,8 +72,10 @@ def test_development_skill_has_real_delivery_contract_and_actual_tests():
 def test_packaged_skill_and_version_mirrors_are_coherent():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     version = project["version"]
-    readme = (ROOT / "README.md").read_text()
-    assert re.search(rf"\*Version: {re.escape(version)}\*", readme)
+    bump = (ROOT / ".bumpversion.cfg").read_text()
+    assert re.search(rf"^current_version = {re.escape(version)}$", bump, re.M)
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    assert f"## [{version}]" in changelog
     lock = (ROOT / "uv.lock").read_text()
     assert f'name = "wger-agent"\nversion = "{version}"' in lock
     package_data = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"][
