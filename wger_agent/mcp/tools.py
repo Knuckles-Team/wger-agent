@@ -17,6 +17,7 @@ from fastmcp.dependencies import Depends
 from pydantic import Field
 from scion_sdk.exceptions import RefusalError
 from scion_sdk.mcp.action_dispatch import resolve_action
+from scion_sdk.mcp.destructive import destructive_actions
 
 from wger_agent.auth import get_client
 from wger_agent.response_models import AccountModel
@@ -110,25 +111,52 @@ def register_ingest_tools(mcp: FastMCP):
         return {"listed": len(kg_ingest._records(resp)), "ingested": result}
 
 
-def _account_refusal(alternative: str, detail: str) -> Callable[[Any], Any]:
-    """Build the refusal handler of one admin account action.
+def find_user(client: Any) -> Any:
+    """Refuse the lookup of another person's account before any request.
 
-    The upstream serves a user's own profile only: the client reads and
-    updates the profile of the token's owner and has no operation to find,
-    create, disable or delete another user. The handler raises the SDK typed
-    refusal before any request, holds no credential and is the same for every
-    caller. The ``alternative`` names the closed way an orchestrator plans
-    around the refusal instead.
+    The upstream serves the token owner's profile only and has no operation
+    to look up another person's account. The refusal holds no credential and
+    is the same for every caller; the closed alternative ``first_sign_in``
+    names the way an orchestrator plans around it.
     """
+    raise RefusalError(
+        "NOT_SUPPORTED_UPSTREAM",
+        "the upstream serves the token owner's profile only; it has no "
+        "operation to look up another person's account; "
+        "alternative: first_sign_in",
+    )
 
-    def refuse(client: Any = None) -> Any:
-        raise RefusalError(
-            "NOT_SUPPORTED_UPSTREAM",
-            "the upstream serves the token owner's profile only; it has no "
-            f"{detail}; alternative: {alternative}",
-        )
 
-    return refuse
+def ensure_user(client: Any) -> Any:
+    """Refuse creating another person's account before any request.
+
+    The upstream serves the token owner's profile only and has no operation
+    to create another person's account. The refusal holds no credential and
+    is the same for every caller; the closed alternative ``first_sign_in``
+    names the way an orchestrator plans around it.
+    """
+    raise RefusalError(
+        "NOT_SUPPORTED_UPSTREAM",
+        "the upstream serves the token owner's profile only; it has no "
+        "operation to create another person's account; "
+        "alternative: first_sign_in",
+    )
+
+
+def set_user_state(client: Any) -> Any:
+    """Refuse changing another person's account state before any request.
+
+    The upstream serves the token owner's profile only and has no operation
+    to change another person's account state. The refusal holds no credential
+    and is the same for every caller; the closed alternative ``identity_group``
+    names the way an orchestrator plans around it.
+    """
+    raise RefusalError(
+        "NOT_SUPPORTED_UPSTREAM",
+        "the upstream serves the token owner's profile only; it has no "
+        "operation to change another person's account state; "
+        "alternative: identity_group",
+    )
 
 
 def _profile_readable(client: Any) -> bool:
@@ -140,7 +168,7 @@ def _profile_readable(client: Any) -> bool:
     return True
 
 
-def _describe_account_model(client: Any) -> AccountModel:
+def describe_account_model(client: Any) -> AccountModel:
     """Return the closed account-model record of the wger user system.
 
     The record is constant: the upstream can look up, create and disable no
@@ -154,16 +182,10 @@ def _describe_account_model(client: Any) -> AccountModel:
 
 
 _USER_ACTIONS: dict[str, Callable[[Any], Any]] = {
-    "find_user": _account_refusal(
-        "first_sign_in", "operation to look up another person's account"
-    ),
-    "ensure_user": _account_refusal(
-        "first_sign_in", "operation to create another person's account"
-    ),
-    "set_user_state": _account_refusal(
-        "identity_group", "operation to change another person's account state"
-    ),
-    "describe_account_model": _describe_account_model,
+    "find_user": find_user,
+    "ensure_user": ensure_user,
+    "set_user_state": set_user_state,
+    "describe_account_model": describe_account_model,
 }
 
 
@@ -171,6 +193,12 @@ def register_user_tools(mcp: FastMCP):
     """Register the condensed account tool of the wger user system."""
 
     @mcp.tool(tags={"User"})
+    # Row: CONN-WGER-AGENT-CONNECTOR-CONTENT-R021 — ensure_user and
+    # set_user_state are the write actions of this tool. The declaration is
+    # the owner-approval gate until scion-sdk 0.18.1 replaces
+    # destructive_operation/destructive_actions with approval_required, and
+    # the served confirm argument is only the second approval layer.
+    @destructive_actions("ensure_user", "set_user_state")
     async def wger_user(
         action: str = Field(
             description=(
@@ -183,6 +211,19 @@ def register_user_tools(mcp: FastMCP):
             )
         ),
         client=Depends(get_client),
+        confirm: bool = Field(
+            default=False,
+            description=(
+                "Explicit confirmation of a destructive action, for clients "
+                "that cannot be asked to approve it. Only the second approval "
+                "layer: the declaration on this tool is the owner-approval "
+                "gate."
+            ),
+        ),
+        ctx: Context | None = Field(
+            default=None,
+            description="MCP context for the owner-approval round trip.",
+        ),
     ) -> Any:
         """Serve the account operations of the wger user system.
 
@@ -191,6 +232,9 @@ def register_user_tools(mcp: FastMCP):
         before any request, with the closed alternative first_sign_in for
         create and identity_group for disable, so an orchestrator plans around
         the refusal instead of concluding that the tool is missing.
+        ensure_user and set_user_state are declared destructive: the SDK asks
+        the owner to approve them first, and confirm=true is only the second
+        approval layer.
         describe_account_model returns the closed account-model record: the
         three capability flags are false, provisioning is first_sign_in, and
         own_profile_readable is true only when the caller's own token reads

@@ -64,6 +64,7 @@ One typed tool per API operation.
 - `wger_update_user_profile` changes only the fields passed.
 - Profile data is personal; report only the fields the request needs.
 - The instance serves the token owner's profile only: accounts appear at the person's first sign-in and access is granted by group. Plan around the `NOT_SUPPORTED_UPSTREAM` refusals instead of concluding the tool is missing.
+- The admin write actions `wger_user_ensure_user` and `wger_user_set_user_state` carry an explicit destructive declaration: the SDK asks the owner to approve them first, and `confirm=true` is only the second approval layer. An approved call still answers `NOT_SUPPORTED_UPSTREAM`.
 
 ## Related
 - `wger-workout-routines` and `wger-nutrition-tracking` use the unit ids resolved here.
