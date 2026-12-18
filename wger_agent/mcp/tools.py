@@ -2,17 +2,21 @@
 """Wire-First native knowledge-graph ingestion tools for wger records.
 
 CONCEPT:AU-KG.ingest.enterprise-source-extractor. The API operations are derived by
-the SDK, one typed tool per client method. This module holds only the connector's own
-ingestion tools: each lists one wger modality through the real client and pushes it
-into the medulla knowledge graph as typed OWL nodes. Best-effort: ``ingested`` is
-``None`` when no KG engine is reachable.
+the SDK, one typed tool per client method. This module holds the connector's own
+tools: the ingestion tools, each listing one wger modality through the real client
+and pushing it into the medulla knowledge graph as typed OWL nodes (best-effort:
+``ingested`` is ``None`` when no KG engine is reachable), and the condensed
+``wger_user`` tool that serves the account operations of the user system.
 """
 
+from collections.abc import Callable
 from typing import Any
 
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from pydantic import Field
+from scion_sdk.exceptions import RefusalError
+from scion_sdk.mcp.action_dispatch import resolve_action
 
 from wger_agent.auth import get_client
 
@@ -103,3 +107,66 @@ def register_ingest_tools(mcp: FastMCP):
         resp = client.get_nutrition_plans(**_list_filters(limit, offset, None))
         result = await kg_ingest.ingest_nutrition_plans(resp)
         return {"listed": len(kg_ingest._records(resp)), "ingested": result}
+
+
+def _account_refusal(alternative: str, detail: str) -> Callable[[Any], Any]:
+    """Build the refusal handler of one admin account action.
+
+    The upstream serves a user's own profile only: the client reads and
+    updates the profile of the token's owner and has no operation to find,
+    create, disable or delete another user. The handler raises the SDK typed
+    refusal before any request, holds no credential and is the same for every
+    caller. The ``alternative`` names the closed way an orchestrator plans
+    around the refusal instead.
+    """
+
+    def refuse(client: Any = None) -> Any:
+        raise RefusalError(
+            "NOT_SUPPORTED_UPSTREAM",
+            "the upstream serves the token owner's profile only; it has no "
+            f"{detail}; alternative: {alternative}",
+        )
+
+    return refuse
+
+
+_USER_ACTIONS: dict[str, Callable[[Any], Any]] = {
+    "find_user": _account_refusal(
+        "first_sign_in", "operation to look up another person's account"
+    ),
+    "ensure_user": _account_refusal(
+        "first_sign_in", "operation to create another person's account"
+    ),
+    "set_user_state": _account_refusal(
+        "identity_group", "operation to change another person's account state"
+    ),
+}
+
+
+def register_user_tools(mcp: FastMCP):
+    """Register the condensed account tool of the wger user system."""
+
+    @mcp.tool(tags={"User"})
+    async def wger_user(
+        action: str = Field(
+            description=(
+                "One of: find_user, ensure_user, set_user_state. The three "
+                "admin account actions answer the typed refusal "
+                "NOT_SUPPORTED_UPSTREAM with the closed alternative "
+                "first_sign_in for create and identity_group for disable."
+            )
+        ),
+        client=Depends(get_client),
+    ) -> Any:
+        """Serve the account operations of the wger user system.
+
+        The upstream serves a user's own profile only. find_user, ensure_user
+        and set_user_state answer the typed refusal NOT_SUPPORTED_UPSTREAM
+        before any request, with the closed alternative first_sign_in for
+        create and identity_group for disable, so an orchestrator plans around
+        the refusal instead of concluding that the tool is missing.
+        """
+        canonical = resolve_action(action, list(_USER_ACTIONS), service="wger_user")
+        if isinstance(canonical, dict):
+            return canonical
+        return _USER_ACTIONS[canonical](client)

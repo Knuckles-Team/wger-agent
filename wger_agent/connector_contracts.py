@@ -1222,6 +1222,41 @@ CONTRACTS = (
         ),
     ),
     ToolUseContract(
+        "plan-account-provisioning",
+        (
+            ToolStep(
+                "wger_user_find_user",
+                result=("reason",),
+                refusals=(
+                    Refusal(
+                        "NOT_SUPPORTED_UPSTREAM",
+                        "the upstream has no operation to look up another person's account",
+                    ),
+                ),
+            ),
+            ToolStep(
+                "wger_user_ensure_user",
+                result=("reason",),
+                refusals=(
+                    Refusal(
+                        "NOT_SUPPORTED_UPSTREAM",
+                        "the upstream has no operation to create another person's account",
+                    ),
+                ),
+            ),
+            ToolStep(
+                "wger_user_set_user_state",
+                result=("reason",),
+                refusals=(
+                    Refusal(
+                        "NOT_SUPPORTED_UPSTREAM",
+                        "the upstream has no operation to change another person's account state",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
         "read-reference-data",
         (
             ToolStep(
@@ -1539,6 +1574,16 @@ LINKS = (
             "wger_get_user_trophies",
         ),
         prompts=("wger-operator", "wger-progress-tracker", "wger-data-steward"),
+        skills=("wger-user-profile",),
+    ),
+    SurfaceLink(
+        "plan-account-provisioning",
+        tools=(
+            "wger_user_find_user",
+            "wger_user_ensure_user",
+            "wger_user_set_user_state",
+        ),
+        prompts=("wger-operator",),
         skills=("wger-user-profile",),
     ),
     SurfaceLink(

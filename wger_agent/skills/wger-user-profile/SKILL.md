@@ -19,6 +19,7 @@ Profile, statistics and instance reference data that the other wger skills depen
 - Read the profile (`wger_get_user_profile`) before programming for age, height or unit preferences.
 - Update the profile (`wger_update_user_profile`) when the user states new values.
 - Resolve a language id, unit id or license id used by other records.
+- Plan account provisioning: the admin account actions (`wger_user_find_user`, `wger_user_ensure_user`, `wger_user_set_user_state`) answer the typed refusal `NOT_SUPPORTED_UPSTREAM` with the closed alternative `first_sign_in` for create and `identity_group` for disable, because the upstream serves the token owner's profile only.
 
 ## When NOT to use
 - Exercise search, routines, sessions, nutrition or body measurements; use the skill for that area.
@@ -53,11 +54,15 @@ One typed tool per API operation.
 | `wger_get_deletion_log` | List deletion log entries. |
 | `wger_get_repetition_units` | List repetition unit settings. |
 | `wger_get_weight_unit_settings` | List weight unit settings. |
+| `wger_user_find_user` | Admin account lookup. Answers `NOT_SUPPORTED_UPSTREAM` before any request; alternative `first_sign_in`. |
+| `wger_user_ensure_user` | Admin account create. Answers `NOT_SUPPORTED_UPSTREAM` before any request; alternative `first_sign_in`. |
+| `wger_user_set_user_state` | Admin account state change. Answers `NOT_SUPPORTED_UPSTREAM` before any request; alternative `identity_group`. |
 
 ## Gotchas
 - `language` and unit fields on other records are numeric ids; resolve them here, not by guessing.
 - `wger_update_user_profile` changes only the fields passed.
 - Profile data is personal; report only the fields the request needs.
+- The instance serves the token owner's profile only: accounts appear at the person's first sign-in and access is granted by group. Plan around the `NOT_SUPPORTED_UPSTREAM` refusals instead of concluding the tool is missing.
 
 ## Related
 - `wger-workout-routines` and `wger-nutrition-tracking` use the unit ids resolved here.
