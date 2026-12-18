@@ -72,7 +72,7 @@ pre-commit run --all-files
 
 ### File Tree
 ```text
-├── .bumpversion.cfg\n├── .dockerignore\n├── .env\n├── .gitattributes\n├── .gitignore\n├── .pre-commit-config.yaml\n├── AGENTS.md\n├── Dockerfile\n├── LICENSE\n├── MANIFEST.in\n├── README.md\n├── compose.yml\n├── debug.Dockerfile\n├── pyproject.toml\n├── requirements.txt\n├── wger_agent\n│   ├── __init__.py\n│   ├── agent.py\n│   ├── auth.py\n│   ├── mcp_server.py\n│   ├── skills\n│   │   └── wger-agent-docs\n│   └── api_wrapper.py\n└── wger_agent.egg-info\n    ├── PKG-INFO\n    ├── SOURCES.txt\n    ├── dependency_links.txt\n    ├── entry_points.txt\n    ├── requires.txt\n    └── top_level.txt
+├── .dockerignore\n├── .env\n├── .gitattributes\n├── .gitignore\n├── .pre-commit-config.yaml\n├── AGENTS.md\n├── Dockerfile\n├── LICENSE\n├── MANIFEST.in\n├── README.md\n├── compose.yml\n├── debug.Dockerfile\n├── pyproject.toml\n├── requirements.txt\n├── wger_agent\n│   ├── __init__.py\n│   ├── agent.py\n│   ├── auth.py\n│   ├── mcp_server.py\n│   ├── skills\n│   │   └── wger-agent-docs\n│   └── api_wrapper.py\n└── wger_agent.egg-info\n    ├── PKG-INFO\n    ├── SOURCES.txt\n    ├── dependency_links.txt\n    ├── entry_points.txt\n    ├── requires.txt\n    └── top_level.txt
 ```
 
 ## Code Style & Conventions
@@ -281,18 +281,18 @@ Full protocol (ledger, merge=union, reconcile, MCP/REST): <https://knuckles-team
 ## Version & lockfile drift edict (keep the version mirrors AND the lock in sync)
 
 The two most common release-breakers in this fleet are **version drift** (the version in
-`pyproject.toml`/`.bumpversion.cfg` advancing while `README.md`, `docker/Dockerfile`, and the
+`pyproject.toml` advancing while `README.md`, `docker/Dockerfile`, and the
 module `__version__`s lag) and a **stale `uv.lock`** (shipping known-vulnerable transitive deps).
-A version mismatch makes the next `bump-my-version` throw `VersionNotFoundException`; a stale lock
+A version mismatch makes the next bump refuse; a stale lock
 is what Dependabot flags. Rules:
 
-1. **Never hand-edit a version string.** Change the version ONLY via
-   `bump-my-version bump {patch|minor|major}` (a.k.a. `bump2version`), which rewrites every file
-   registered in `.bumpversion.cfg` in one atomic, tagged commit. If the operator edited the version in
-   `pyproject.toml` by hand, the operator created drift — revert and use the bumper.
-2. **Every version-bearing file must be registered in `.bumpversion.cfg`** — at minimum
-   `pyproject.toml` AND `README.md`, plus `docker/Dockerfile` and any module `__version__`. Never
-   add a file that embeds the version without a `[bumpversion:file:...]` entry for it.
+1. **Never hand-edit a version string.** Change the version ONLY with
+   `autoversioner bump {patch|minor|major}`, which rewrites `pyproject.toml`, the `uv.lock`
+   entry and the `docker/Dockerfile` pin in one step. If the operator edited the version in
+   `pyproject.toml` by hand, the operator created drift — revert and use the tool.
+2. **The repository carries no version configuration.** `autoversioner` finds every place that
+   carries the version from the project metadata; do not add a `.bumpversion.cfg`. The README is
+   generated and carries no version line.
 3. **Re-lock on every dependency change.** After editing `pyproject.toml` deps/extras, run
    `uv lock` and commit `uv.lock` in the SAME change. The `uv-lock` pre-commit hook runs with
    `--locked` and fails on drift — never bypass it. The committed `uv.lock` is the

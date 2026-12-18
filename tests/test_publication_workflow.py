@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 import tomllib
 from pathlib import Path
 
@@ -72,8 +71,7 @@ def test_development_skill_has_real_delivery_contract_and_actual_tests():
 def test_packaged_skill_and_version_mirrors_are_coherent():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     version = project["version"]
-    bump = (ROOT / ".bumpversion.cfg").read_text()
-    assert re.search(rf"^current_version = {re.escape(version)}$", bump, re.M)
+    assert not (ROOT / ".bumpversion.cfg").exists()
     changelog = (ROOT / "CHANGELOG.md").read_text()
     assert f"## [{version}]" in changelog
     lock = (ROOT / "uv.lock").read_text()
