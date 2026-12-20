@@ -1,0 +1,4 @@
+ok   CONN-WGER-AGENT-CONNECTOR-CONTENT-R021 test_admin_account_actions_refuse_not_supported_upstream_without_a_request
+ok   CONN-WGER-AGENT-CONNECTOR-CONTENT-R022 test_describe_account_model_is_closed_and_holds_no_user_data
+ok   CONN-WGER-AGENT-CONNECTOR-CONTENT-R021 test_touched_account_tools_carry_their_declared_effects
+bindings: 3 checked, 0 failed

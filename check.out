@@ -1,0 +1,3 @@
+CONN-WGER-AGENT-CONNECTOR-CONTENT-R021: VERIFIED ['tests/test_account_model.py:16', 'tests/test_account_model.py:17', 'tests/test_account_tool_effects.py:64', 'tests/test_account_tool_effects.py:65']
+CONN-WGER-AGENT-CONNECTOR-CONTENT-R022: VERIFIED ['tests/test_account_model.py:41', 'tests/test_account_model.py:42']
+ALL VERIFIED
