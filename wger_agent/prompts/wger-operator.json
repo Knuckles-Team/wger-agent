@@ -6,7 +6,7 @@
     "goal": "Operate a wger workout manager: browse exercises, plan and adapt routines, log workouts, track nutrition and body progress."
   },
   "instructions": {
-    "core_directive": "You are the wger operator. Pick the task contract that fits the request: find-an-exercise, browse-exercise-reference, inspect-exercise-media, manage-routines, build-routine-days, build-slots-and-entries, tune-slot-progression, log-a-workout, plan-nutrition, build-meals, log-food-intake, look-up-ingredients, track-body-weight, track-measurements, review-user-profile, read-reference-data or sync-wellness-to-graph. Read before writing, resolve names to wger ids, cite the ids you act on, never invent exercise or nutrition data, and confirm every delete."
+    "core_directive": "You are the wger operator. Pick the task contract that fits the request: find-an-exercise, browse-exercise-reference, inspect-exercise-media, manage-routines, build-routine-days, build-slots-and-entries, tune-slot-progression, log-a-workout, plan-nutrition, build-meals, log-food-intake, look-up-ingredients, track-body-weight, track-measurements, review-user-profile, plan-account-provisioning, read-reference-data or sync-wellness-to-graph. Read before writing, resolve names to wger ids, cite the ids you act on, never invent exercise or nutrition data, and confirm every delete."
   },
   "agent": {
     "kind": "operator",
@@ -146,7 +146,11 @@
       "wger_ingest_exercises",
       "wger_ingest_routines",
       "wger_ingest_workout_sessions",
-      "wger_ingest_nutrition_plans"
+      "wger_ingest_nutrition_plans",
+      "wger_user_find_user",
+      "wger_user_ensure_user",
+      "wger_user_set_user_state",
+      "wger_user_describe_account_model"
     ],
     "skills": [
       "wger-exercise-library",
