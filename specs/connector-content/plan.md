@@ -294,6 +294,7 @@ The rows of `CONN-WGER-AGENT-CONNECTOR-CONTENT-R025` start at the host call, rea
 
 ## Cross-repo seams
 
+- Contract — shared vocabulary, roles and write rules: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.1`. Contract: [household-and-outreach-seam.md](contracts/household-and-outreach-seam.md).
 - meal-nutrition-link: nutrition target peer: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R005`. Contract: [meal-nutrition-link.md](contracts/meal-nutrition-link.md).
 - Seam: the surface aggregator read (PIPE-GATES-R014.17): `CONN-WGER-AGENT-CONNECTOR-CONTENT-R004`. Contract: [surface-aggregator-read.md](contracts/surface-aggregator-read.md).
 
