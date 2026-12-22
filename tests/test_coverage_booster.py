@@ -180,6 +180,11 @@ def test_sub_clients(mock_requests_session):
     client.get_gallery(limit=10)
 
     # ConfigsApi
+    replies = mock_requests_session.get.return_value.json
+    before, replies.return_value = (
+        replies.return_value,
+        {"count": 0, "next": None, "previous": None, "results": []},
+    )
     client.get_weight_configs(limit=10)
     client.get_weight_config(1)
     client.create_weight_config(slot_entry=1, iteration=2, value=5.0)
@@ -211,6 +216,7 @@ def test_sub_clients(mock_requests_session):
     client.delete_rir_config(1)
     client.get_max_rir_configs(limit=10)
     client.create_max_rir_config(slot_entry=1, value=4.0)
+    replies.return_value = before
 
     # NutritionApi
     client.get_nutrition_plans(limit=10)

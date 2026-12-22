@@ -49,6 +49,6 @@ async def test_wger_ingest_tools_await_ctx_info(mock_requests_session):
             f"wger_agent.kg_ingest.ingest_{name.removeprefix('wger_ingest_')}",
             AsyncMock(return_value=0),
         ):
-            result = await tool(client=mock_client, ctx=mock_ctx, limit=5)
+            result = await tool(client=mock_client, ctx=mock_ctx, limit=5, confirm=True)
         mock_ctx.info.assert_awaited_once()
         assert result["listed"] == 0, name
