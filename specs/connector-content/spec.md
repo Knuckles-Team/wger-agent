@@ -35,10 +35,22 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 
 1. **Given** the `` connector built from the default branch, **When** `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` runs, **Then** the served Turtle declares none of the listed core terms.
 
+### User Story 3 - Train, eat and adjust (Priority: P1)
+
+A person sets a goal, logs meals and sees once a week whether the plan works.
+
+**Acceptance Scenarios**:
+
+1. **Given** a weight and a height, **When** the inputs are read, **Then** each value returns with its date (`CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.2`).
+2. **Given** a cooked meal, **When** it is logged twice, **Then** the diary holds it once (`CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.4`).
+3. **Given** a meal with eight foods, **When** the person confirms once, **Then** all matched foods are logged (`CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.4`).
+4. **Given** a meal or a workout without a confirmation and without an approved plan, **When** it is logged, **Then** it refuses and nothing is sent (`CONN-WGER-AGENT-CONNECTOR-CONTENT-R023`).
+
 ### Edge Cases
 
 - The vendor service is unreachable or rejects the credential: the connector returns the SDK typed error and never a partial result.
 - An argument outside the documented inputs is refused with the SDK typed refusal and causes no effect on the vendor service.
+- Two active nutrition plans: the tool asks for the plan id (`CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.3`).
 
 ## Requirements
 
@@ -47,6 +59,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-003**: Admin account operations are not served by the upstream; the connector answers a typed refusal and reports its account model so onboarding plans a first-sign-in account. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R021`, `CONN-WGER-AGENT-CONNECTOR-CONTENT-R022`.
 - **FR-004**: Every write asks first, and the verb decides what a write is. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R023`.
 - **FR-005**: The progression reads are closed. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R024`.
+- **FR-006**: The training system gives inputs, keeps the accepted target and logs meals. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R025`.
 
 ## Success Criteria
 
@@ -54,6 +67,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`.
 - **SC-003**: No unconfirmed write reaches the server or the graph. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R023`.
 - **SC-004**: A progression read returns its known fields only. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R024`.
+- **SC-005**: No log line or trace holds a body value or a nutrient amount. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.1`.
 
 ## Assumptions
 

@@ -259,9 +259,21 @@ None. The constitution check passed.
 
 None. The rows depend only on the published `scion-sdk` package, which the connector imports.
 
+### The training system serves the nutrition loop (CONN-WGER-AGENT-CONNECTOR-CONTENT-R025)
+
+- **Owner:** this connector; the change sits in `wger_agent/mcp/nutrition_loop.py` (new).
+- **Cohesion:** one module `wger_agent/mcp/nutrition_loop.py`, thin tools over existing client methods, no state.
+- **Dependency direction:** The tools call the client methods, and the client calls the SDK transport. Nothing imports another connector.
+- **Interface depth:** 6 rows, each with one small tool contract or one packaged file. Call sites: the served tools and their tests.
+- **Special cases:** None beyond the typed refusals of the rows.
+- **State:** None. The upstream system holds every record.
+- **Environment:** Offline tests with recorded answers; one live read needs the settings of the connector.
+
 ## Phase 2: Task approach
 
 `tasks.md` holds one task per row, producer first. Rows that depend on none run in parallel. A task is checked when its `Spec:` trailer is on the default branch.
+
+The tasks of `CONN-WGER-AGENT-CONNECTOR-CONTENT-R025` follow the row order: declaration first, tools next, the packaged prompt last.
 
 ## Complexity Tracking
 
@@ -278,6 +290,11 @@ None. The constitution check passed.
 - `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001`: `wger-mcp` in `pyproject.toml` runs `wger_agent.mcp_server:mcp_server`, which builds the server from the `scion_sdk.connector` entry point `wger_agent:connector` (`wger_agent/__init__.py:102`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`: the ontology loader reads `wger_agent/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
 
+The rows of `CONN-WGER-AGENT-CONNECTOR-CONTENT-R025` start at the host call, reach the served tool and end at the client method that each row names.
+
 ## Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+- meal-nutrition-link: nutrition target peer: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R005`. Contract: [meal-nutrition-link.md](contracts/meal-nutrition-link.md).
+- Seam: the surface aggregator read (PIPE-GATES-R014.17): `CONN-WGER-AGENT-CONNECTOR-CONTENT-R004`. Contract: [surface-aggregator-read.md](contracts/surface-aggregator-read.md).
+
+The rows depend only on the published `scion-sdk` package, which the connector imports.

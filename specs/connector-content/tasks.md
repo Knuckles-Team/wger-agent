@@ -13,3 +13,9 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T007 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R022 Serve `describe_account_model` on `wger_user`: the closed record of what the upstream can and cannot do.
 - [x] T008 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R023 Declare every write from the verb it sends and ask before it runs.
 - [x] T009 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R024 Serve the progression reads as closed models.
+- [ ] T010 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.1 The connector states the training system role and marks health results
+- [ ] T011 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.2 Read the inputs of a target
+- [ ] T012 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.3 Keep the target that the person accepted
+- [ ] T013 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.4 Log a meal in the diary
+- [ ] T014 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.5 Read the days for the trend
+- [ ] T015 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R025.6 The nutrition prompt proposes and explains
