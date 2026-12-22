@@ -11,3 +11,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T005 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R005 Emit the peer edges of a nutrition target on the shared meal-nutrition contract and bind the tests.
 - [x] T006 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R021 Serve the three admin account actions of `wger_user` as typed `NOT_SUPPORTED_UPSTREAM` refusals.
 - [x] T007 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R022 Serve `describe_account_model` on `wger_user`: the closed record of what the upstream can and cannot do.
+- [x] T008 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R023 Declare every write from the verb it sends and ask before it runs.
+- [x] T009 [US1] CONN-WGER-AGENT-CONNECTOR-CONTENT-R024 Serve the progression reads as closed models.

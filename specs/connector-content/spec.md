@@ -45,16 +45,26 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-001**: Default content. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The pack extends only the core ontology. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`.
 - **FR-003**: Admin account operations are not served by the upstream; the connector answers a typed refusal and reports its account model so onboarding plans a first-sign-in account. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R021`, `CONN-WGER-AGENT-CONNECTOR-CONTENT-R022`.
+- **FR-004**: Every write asks first, and the verb decides what a write is. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R023`.
+- **FR-005**: The progression reads are closed. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R024`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: No unconfirmed write reaches the server or the graph. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R023`.
+- **SC-004**: A progression read returns its known fields only. Rows: `CONN-WGER-AGENT-CONNECTOR-CONTENT-R024`.
 
 ## Assumptions
 
 - The `wger-agent` package keeps the entry point and module layout named in the rows.
 - The shared SDK supplies the transport, authentication, retry and certification helpers the rows reuse.
+
+## Overlap check
+
+- `mealie-mcp` serves recipes and meal plans. It has no exercises, routines, workout logs or body measurements.
+- `world-reference-mcp` serves nutrient reference data for foods, not a person's plan or log.
+- Neither can carry a training log, so this connector stays separate and joins them through the shared nutrient key.
 
 ## Cross-connector use cases
 
@@ -88,3 +98,5 @@ The nutrition target classes join with the classes other fleet connectors serve 
 | FR-001 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
 | FR-003 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R021`, `CONN-WGER-AGENT-CONNECTOR-CONTENT-R022` | [plan.md](plan.md) | `tests/test_account_model.py::test_admin_account_actions_refuse_not_supported_upstream_without_a_request` | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R023` | [plan.md](plan.md) | `tests/test_tool_effects.py::test_every_served_tool_has_its_declared_effect` | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-WGER-AGENT-CONNECTOR-CONTENT-R024` | [plan.md](plan.md) | `tests/test_tool_effects.py::test_a_config_read_serves_only_its_known_fields` | [test-spec.md](test-spec.md) |

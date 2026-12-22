@@ -14,13 +14,23 @@ from typing import Any
 
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
+from mcp.types import ToolAnnotations
 from pydantic import Field
 from scion_sdk.exceptions import RefusalError
 from scion_sdk.mcp.action_dispatch import resolve_action
-from scion_sdk.mcp.destructive import destructive_actions
+from scion_sdk.mcp.destructive import (
+    destructive_actions,
+    destructive_operation,
+    guard_destructive,
+)
 
 from wger_agent.auth import get_client
 from wger_agent.response_models import AccountModel
+
+#: The ingest tools read wger and write to the knowledge graph.
+_GRAPH_WRITE = ToolAnnotations(
+    read_only_hint=False, destructive_hint=True, idempotent_hint=True
+)
 
 
 def _list_filters(
@@ -33,17 +43,31 @@ def _list_filters(
 def register_ingest_tools(mcp: FastMCP):
     """CONCEPT:AU-KG.ingest.enterprise-source-extractor: Register the ingestion tools."""
 
-    @mcp.tool(tags={"Ingest"})
+    # Row: CONN-WGER-AGENT-CONNECTOR-CONTENT-R023
+    @mcp.tool(tags={"Ingest"}, annotations=_GRAPH_WRITE)
+    @destructive_operation
     async def wger_ingest_exercises(
         limit: int | None = Field(default=None, description="Maximum records to list."),
         offset: int | None = Field(default=None, description="Records to skip."),
         ordering: str | None = Field(default=None, description="Ordering field."),
+        confirm: bool = Field(
+            default=False,
+            description="Confirm the graph write when the client cannot be asked.",
+        ),
         client=Depends(get_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
-    ) -> dict:
+    ) -> Any:
         """List wger exercises and ingest them into the knowledge graph as :Exercise nodes."""
+        refused = await guard_destructive(
+            ctx,
+            "wger_ingest_exercises",
+            {"limit": limit, "offset": offset},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         if ctx:
             await ctx.info("Ingesting wger exercises into the knowledge graph...")
         from wger_agent import kg_ingest
@@ -52,17 +76,31 @@ def register_ingest_tools(mcp: FastMCP):
         result = await kg_ingest.ingest_exercises(resp)
         return {"listed": len(kg_ingest._records(resp)), "ingested": result}
 
-    @mcp.tool(tags={"Ingest"})
+    # Row: CONN-WGER-AGENT-CONNECTOR-CONTENT-R023
+    @mcp.tool(tags={"Ingest"}, annotations=_GRAPH_WRITE)
+    @destructive_operation
     async def wger_ingest_routines(
         limit: int | None = Field(default=None, description="Maximum records to list."),
         offset: int | None = Field(default=None, description="Records to skip."),
         ordering: str | None = Field(default=None, description="Ordering field."),
+        confirm: bool = Field(
+            default=False,
+            description="Confirm the graph write when the client cannot be asked.",
+        ),
         client=Depends(get_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
-    ) -> dict:
+    ) -> Any:
         """List wger routines and ingest them into the knowledge graph as :WorkoutRoutine nodes."""
+        refused = await guard_destructive(
+            ctx,
+            "wger_ingest_routines",
+            {"limit": limit, "offset": offset},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         if ctx:
             await ctx.info("Ingesting wger routines into the knowledge graph...")
         from wger_agent import kg_ingest
@@ -71,17 +109,31 @@ def register_ingest_tools(mcp: FastMCP):
         result = await kg_ingest.ingest_routines(resp)
         return {"listed": len(kg_ingest._records(resp)), "ingested": result}
 
-    @mcp.tool(tags={"Ingest"})
+    # Row: CONN-WGER-AGENT-CONNECTOR-CONTENT-R023
+    @mcp.tool(tags={"Ingest"}, annotations=_GRAPH_WRITE)
+    @destructive_operation
     async def wger_ingest_workout_sessions(
         limit: int | None = Field(default=None, description="Maximum records to list."),
         offset: int | None = Field(default=None, description="Records to skip."),
         ordering: str | None = Field(default=None, description="Ordering field."),
+        confirm: bool = Field(
+            default=False,
+            description="Confirm the graph write when the client cannot be asked.",
+        ),
         client=Depends(get_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
-    ) -> dict:
+    ) -> Any:
         """List wger workout sessions and ingest them into the knowledge graph as :WorkoutSession nodes."""
+        refused = await guard_destructive(
+            ctx,
+            "wger_ingest_workout_sessions",
+            {"limit": limit, "offset": offset},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         if ctx:
             await ctx.info(
                 "Ingesting wger workout sessions into the knowledge graph..."
@@ -92,16 +144,30 @@ def register_ingest_tools(mcp: FastMCP):
         result = await kg_ingest.ingest_workout_sessions(resp)
         return {"listed": len(kg_ingest._records(resp)), "ingested": result}
 
-    @mcp.tool(tags={"Ingest"})
+    # Row: CONN-WGER-AGENT-CONNECTOR-CONTENT-R023
+    @mcp.tool(tags={"Ingest"}, annotations=_GRAPH_WRITE)
+    @destructive_operation
     async def wger_ingest_nutrition_plans(
         limit: int | None = Field(default=None, description="Maximum records to list."),
         offset: int | None = Field(default=None, description="Records to skip."),
+        confirm: bool = Field(
+            default=False,
+            description="Confirm the graph write when the client cannot be asked.",
+        ),
         client=Depends(get_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
-    ) -> dict:
+    ) -> Any:
         """List wger nutrition plans and ingest them into the knowledge graph as :NutritionPlan nodes."""
+        refused = await guard_destructive(
+            ctx,
+            "wger_ingest_nutrition_plans",
+            {"limit": limit, "offset": offset},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         if ctx:
             await ctx.info("Ingesting wger nutrition plans into the knowledge graph...")
         from wger_agent import kg_ingest

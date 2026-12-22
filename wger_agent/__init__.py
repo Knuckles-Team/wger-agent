@@ -99,14 +99,21 @@ def _register_health(context: RegistrationContext) -> None:
     register_server_surface(context.server)
 
 
+def _align_surface(context: RegistrationContext) -> None:
+    """Serve the declared effects and the closed schemas of the modelled reads."""
+    declare_split_actions(context.server)
+    serve_closed_models(context.server, WgerApi, prefix="wger")
+
+
 from wger_agent.api_client import WgerApi
 from wger_agent.auth import get_client
+from wger_agent.tool_effects import declare_split_actions, serve_closed_models
 
 connector = Connector(
     api=WgerApi,
     get_client=get_client,
     tools="wger_agent.mcp.tools",
-    extra_registrations=(_register_health,),
+    extra_registrations=(_register_health, _align_surface),
     instructions=(
         "wger workout manager: one typed tool per API operation for the exercise "
         "library, routines, workout logs, nutrition, body measurements and user "

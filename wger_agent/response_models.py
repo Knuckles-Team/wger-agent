@@ -5,7 +5,7 @@ validator drops every credential-named field from the input mapping, so a
 token, secret or password never reaches a tool result.
 """
 
-from typing import Any
+from typing import Any, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -86,3 +86,62 @@ class AccountModel(SecretSafeModel):
         default=False,
         description="The caller's own token reads its profile.",
     )
+
+
+class ProgressionRequirements(BaseModel):
+    """The logged results that must be reached before a step applies."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    rules: list[str] = Field(description="Names such as weight or repetitions.")
+
+
+# Row: CONN-WGER-AGENT-CONNECTOR-CONTENT-R023
+class ProgressionConfig(BaseModel):
+    """One progression step of a routine slot entry.
+
+    The ten upstream ``*-config`` endpoints share this record: from which
+    iteration on, how the value of the entry changes.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: int | None = Field(description="Identifier of the step.")
+    slot_entry: int | None = Field(description="The slot entry it changes.")
+    iteration: int | None = Field(description="The iteration it starts at.")
+    value: str | int | float | None = Field(description="The amount of the change.")
+    operation: str | None = Field(description="r replace, + add or - subtract.")
+    step: str | None = Field(description="abs or percent.")
+    repeat: bool | None = Field(description="Repeat it in later iterations.")
+    requirements: ProgressionRequirements | None = Field(
+        description="What must be reached first; null for nothing."
+    )
+
+    @classmethod
+    def pick(cls, record: Any) -> Self:
+        """The record reduced to the fields above; any other field is dropped."""
+        fields = {name: record.get(name) for name in cls.model_fields}
+        rules = (fields["requirements"] or {}).get("rules")
+        fields["requirements"] = {"rules": rules} if rules else None
+        return cls(**fields)
+
+
+class ProgressionConfigPage(BaseModel):
+    """One page of progression steps."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    count: int = Field(description="Number of steps on all pages.")
+    next: str | None = Field(description="Address of the next page.")
+    previous: str | None = Field(description="Address of the previous page.")
+    results: list[ProgressionConfig]
+
+    @classmethod
+    def pick(cls, page: Any) -> Self:
+        """The page with each step reduced to its known fields."""
+        return cls(
+            count=page["count"],
+            next=page.get("next"),
+            previous=page.get("previous"),
+            results=[ProgressionConfig.pick(item) for item in page["results"]],
+        )
